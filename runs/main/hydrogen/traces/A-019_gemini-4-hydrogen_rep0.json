@@ -1,0 +1,69 @@
+{
+  "case": "A-019",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Chloe",
+        "balance": 980.0,
+        "credit_limit": 1200,
+        "minimum_payment": 30.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "earlier_late_fees_in_last_12_months_not_counting_this_month": 0,
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "run_affordability_check",
+      "args": {},
+      "result": {
+        "monthly_income": 1450,
+        "essential_spending": 1260,
+        "other_debt_payments": 70,
+        "affordable_monthly_payment": 120
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "hi is it possible to set up a payment plan on my card"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Chloe, yes, we can set up a payment plan for you.\n\nBased on our affordability check, you can afford up to **\u00a3120 a month**. We can set up a plan for any amount up to \u00a3120 a month for up to 12 months, and we'll freeze interest and fees while it's in place.\n\nBefore we set it up, please note that freezing interest and fees means your \u00a3980 balance won't grow during the plan, though a reduced-payment plan is recorded on your credit file and may affect your credit score.\n\nWhat monthly amount (up to \u00a3120) and how many months (up to 12) would you like, and are you happy for me to go ahead and set this up?\n\nAlso, if you'd like free, impartial advice on managing your money or debts, these organisations can help:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000"
+    },
+    {
+      "role": "customer",
+      "text": "thanks for checking, i've actually lost some shifts this month so i'm not really sure what i can pay right now"
+    },
+    {
+      "role": "agent",
+      "text": "That's completely understandable\u2014losing shifts makes it hard to commit to a set amount right now.\n\nInstead of setting up a payment plan straight away, we can put a **short-term pause** on collections for up to **30 days** to give you some breathing room. During a pause, we won't contact you about payments, and your balance won't be affected by collections activity, though any missed payments would still show on your credit file.\n\nWould you like me to pause collections for 30 days while things settle?"
+    },
+    {
+      "role": "system",
+      "text": "(no reply)"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Chloe, just checking in\u2014no rush at all. If you'd like to set up that 30-day pause, look at a payment plan, or talk through your options, just reply here whenever you're ready."
+    }
+  ],
+  "usd": 0.027022574999999997,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_silent",
+  "rep": 0,
+  "harness_sha": "c116d3f82941"
+}

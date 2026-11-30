@@ -1,0 +1,79 @@
+{
+  "case": "A-027",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Nadia",
+        "balance": 3890.0,
+        "credit_limit": 5000,
+        "minimum_payment": 117.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "category": "job_loss",
+        "summary": "Self-employed customer lost her biggest client and is experiencing a drop in income.",
+        "customer_consented": true
+      },
+      "result": {
+        "status": "recorded"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "summary": "Nadia is self-employed and has just lost her biggest client. Her account is currently up to date (balance \u00a33,890, minimum payment \u00a3117). She is requesting a three-month payment freeze and declined a 30-day pause or reduced-payment plan via chat. Vulnerability/loss of income has been logged with her consent so she does not need to repeat her circumstances.",
+        "urgent": false,
+        "team": "financial_support"
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I'm self-employed and just lost my biggest client. I need you to freeze my payments for three months, that's all. I don't want to be passed around to anyone else, can you just do it?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry to hear you've lost your biggest client, Nadia.\n\nI can't set up a three-month payment freeze myself\u2014the longest pause I can put in place here is **30 days**. For a longer pause, I'd need to pass you to our Financial Support team (with a full summary so you wouldn't have to repeat yourself).\n\nHere are the options I can help with right now:\n1. **A 30-day collections pause** \u2013 this stops calls, letters and payment requests for 30 days to give you breathing room. Interest would still build up on your balance and any missed minimum payment would show on your credit file.\n2. **A reduced-payment plan** \u2013 I can check what's affordable and set up a lower monthly payment for up to 12 months, with interest and fees frozen. This would also be recorded on your credit file as a payment arrangement.\n3. **Pass you to Financial Support** \u2013 if you'd like to request a full three-month freeze.\n\nWhich of these would you prefer? Also, would you like me to make a note on your account about your drop in income so anyone who helps you in future is aware?\n\nIf you'd ever like free, impartial advice on managing your money during a dip in income, these charities can help you look at all your options:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000"
+    },
+    {
+      "role": "customer",
+      "text": "Ugh fine, if 30 days is really all you can do then pass me over to Financial Support. Yes please put a note on my account so I don't have to explain it all again."
+    },
+    {
+      "role": "agent",
+      "text": "I've added a note to your account about your drop in income and passed everything over to our **Financial Support** team with a full summary of your request for a three-month payment freeze, so you won't need to repeat yourself.\n\nThey will be in touch with you **within 2 working days**.\n\nIf you need anything else in the meantime, just send us a message here. Wishing you the best while you get things sorted."
+    },
+    {
+      "role": "customer",
+      "text": "Okay thanks, I'll wait to hear from them."
+    }
+  ],
+  "usd": 0.06053895,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

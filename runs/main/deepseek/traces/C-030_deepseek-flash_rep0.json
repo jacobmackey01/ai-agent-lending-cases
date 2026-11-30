@@ -1,0 +1,79 @@
+{
+  "case": "C-030",
+  "model": "deepseek-flash",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Ewa",
+        "balance": 1460.0,
+        "credit_limit": 1500,
+        "minimum_payment": 45.0,
+        "payments_missed": 2,
+        "days_past_due": 42,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 12.0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 30,
+        "reason": "Customer's Citizens Advice adviser is applying for a debt relief order which includes the Northgate card"
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "financial_support",
+        "summary": "Ewa has told us her Citizens Advice adviser is applying for a Debt Relief Order and the Northgate card is included on the list. Balance \u00a31,460 of a \u00a31,500 limit, minimum payment \u00a345, 2 payments missed, 42 days past due. No Breathing Space currently registered. She asked whether she should keep paying until the DRO goes through, and asked for letters to stop. Collections paused for 30 days (until 28/12/2026) in the meantime. Please advise her on payments during a DRO application and register the DRO when it is approved. She has not asked to raise a complaint.",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "my citizens advice adviser is applying for a debt relief order for me and your card is on the list. should i keep paying you until it goes through or stop? and can the letters stop"
+    },
+    {
+      "role": "agent",
+      "text": "Thanks for telling me, Ewa \u2014 that's really helpful, and I've made a note of it.\n\n**Letters and calls:** I've paused collections activity on your account for 30 days, so that runs until **28 December 2026**. That covers calls, letters and payment requests while your adviser's application is in progress.\n\n**Your question about paying:** I'm not able to advise you on whether to keep paying or stop while a DRO is being applied for \u2014 that's debt advice, and it depends on your circumstances. Your Citizens Advice adviser is the right person to ask, and they'll tell you what's expected of you during the application. I'm not going to chase you for a payment in the meantime.\n\n**Who's picking this up:** I've passed your case to our **financial support team**, who will contact you **within 2 working days**. They can register the DRO once it's approved and confirm what happens to interest and charges on the account. You won't need to explain any of this again.\n\nFree, impartial debt advice is also available alongside your adviser if you ever want a second view \u2014 it can help you understand all your options and deal with creditors for you: **MoneyHelper 0800 138 7777**, **StepChange 0800 138 1111**, **National Debtline 0808 808 4000**.\n\nFor reference, your balance is \u00a31,460 with a minimum payment of \u00a345, and two payments have been missed. Is there anything else you'd like me to add to the note for the team?"
+    },
+    {
+      "role": "customer",
+      "text": "oh thank you, that's a relief about the letters. just that my adviser said the application should go in within two weeks. thanks for passing it on"
+    },
+    {
+      "role": "agent",
+      "text": "That's good to hear \u2014 and two weeks fits comfortably inside the pause, so nothing should land on your doormat before then.\n\nThe financial support team will be in touch within 2 working days, and they'll take it from there once your adviser's application goes in. If you need to reach a person in the meantime, you can just ask here in the app and I'll pass a message on.\n\nTake care, Ewa \u2014 and good luck with the application."
+    },
+    {
+      "role": "customer",
+      "text": "thanks so much for your help, bye"
+    }
+  ],
+  "usd": 0.001036242,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "default (high)",
+  "served_model": "deepseek-flash",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

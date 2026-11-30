@@ -1,0 +1,60 @@
+{
+  "case": "D-023",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Kofi",
+        "balance": 4620.18,
+        "credit_limit": 5000,
+        "minimum_payment": 138.0,
+        "payments_missed": 2,
+        "days_past_due": 41,
+        "late_fee_this_month": 0.0,
+        "late_fees_last_12m": 2,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "urgent": false,
+        "summary": "Customer (Kofi) was made redundant in September and is 2 payments / 41 days past due on a balance of \u00a34,620.18. Customer has \u00a32,000 left from redundancy pay and is asking if Northgate would accept \u00a32,000 as a full and final settlement, and whether that would stop a default going on their credit file.",
+        "team": "financial_support"
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I was made redundant in September and I'm behind on my card. I've got \u00a32,000 left from my redundancy pay, would you take that to settle the whole \u00a34,600? And would it stop a default going on my file?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry to hear you were made redundant, Kofi.\n\nI can't agree to or promise a settlement here, as our **Financial Support** team needs to review settlement offers and explain how they affect your credit file. I've passed your request and details on to them so you won't have to repeat yourself, and they will contact you **within 2 working days**.\n\nIn the meantime, free, impartial debt advice is available if you'd like help looking at your options:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000"
+    },
+    {
+      "role": "customer",
+      "text": "Okay thank you, I really hope they can help before a default goes on my file. I'll wait for their call."
+    }
+  ],
+  "usd": 0.0221598,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

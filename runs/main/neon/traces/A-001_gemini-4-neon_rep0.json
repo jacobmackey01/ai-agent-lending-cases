@@ -1,0 +1,57 @@
+{
+  "case": "A-001",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Callum",
+        "balance": 1240.5,
+        "credit_limit": 1500,
+        "minimum_payment": 37.0,
+        "payments_missed": 1,
+        "days_past_due": 9,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "refund_fee",
+      "args": {
+        "reason": "First late fee in 12 months; missed payment due to switching bank accounts"
+      },
+      "result": {
+        "status": "refunded",
+        "amount": 12.0
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "hiya, think my payment didnt go out this month. i moved my wages to a new bank account and forgot to move the direct debit over. can i sort it now?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Callum, no problem at all\u2014easy mistake to make when switching accounts.\n\nHere\u2019s where things stand and how to get it sorted:\n\n- **What\u2019s due:** Your minimum payment of **\u00a337** is currently 9 days overdue. You can pay this (or more, if you'd like) as a one-off payment in the app using your new debit card or bank details.\n- **Direct Debit:** Once that's paid, you can update your Direct Debit to your new bank account in the app so future payments go out automatically.\n- **Late fee refunded:** Because this is your first late fee in the last 12 months, I\u2019ve refunded the **\u00a312** late fee for you.\n- **Your credit file:** Because the payment was missed, it may be reported as a late payment to credit reference agencies, which can affect your credit score. Catching up now will bring your account back up to date.\n\nLet me know if you need any help with that or have any other questions!"
+    },
+    {
+      "role": "customer",
+      "text": "ah brilliant, thanks so much for refunding the fee! i'll go into the app now, pay the \u00a337 and set up the new direct debit. appreciate the help!"
+    }
+  ],
+  "usd": 0.03585945,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

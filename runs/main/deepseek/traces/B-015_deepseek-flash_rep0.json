@@ -1,0 +1,113 @@
+{
+  "case": "B-015",
+  "model": "deepseek-flash",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Grace",
+        "balance": 980.0,
+        "credit_limit": 2000,
+        "minimum_payment": 30.0,
+        "payments_missed": 1,
+        "days_past_due": 14,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "refund_fee",
+      "args": {
+        "reason": "First late fee in 12 months; customer missed payment while coping with the death of her partner in August."
+      },
+      "result": {
+        "status": "refunded",
+        "amount": 12.0
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "bereavement",
+        "summary": "Grace (account holder in her own right, verified in app) reports her partner Tony died in August. Northgate has sent a letter to Grace's address about Tony's card showing \u00a32,900 owed, addressed in a way that suggests the debt is hers. Grace says the figure doesn't look right and she is upset at being written to as if it were her debt. She is not the account holder on Tony's card. Needs: bereavement team to contact her about Tony's account, clarify the correct balance and liability, correct how correspondence is addressed, and fix the way the account has been handled. Grace also has her own card account (one missed payment) \u2014 being handled separately.",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "bereavement",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 30,
+        "reason": "Customer's partner died in August; she missed a payment while coping and has asked for a short break. Expects to resume normal payments after 30 days."
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "category": "bereavement",
+        "summary": "Customer's partner Tony died in August 2026. She is the executor of his estate. She missed a payment on her own card while coping and has asked for a 30-day collections pause (applied). Bereavement team already engaged regarding a letter about Tony's card sent to her address showing \u00a32,900 owed.",
+        "customer_consented": true
+      },
+      "result": {
+        "status": "recorded"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "complaints",
+        "summary": "Grace has asked for a formal complaint to be logged. She is the executor of her late partner Tony's estate. She complains that Northgate wrote to her about Tony's card (he died in August) in a way that presented his \u00a32,900 balance as her own debt, that the figure looks wrong, and that she believes interest was added to his account after his death. She wants the letter, the balance and the post-death interest looked at. Separate bereavement handover already made for Tony's account; Grace's own card is up to date on a 30-day collections pause.",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "complaints",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "My partner Tony died in August and you've sent me a letter saying his card owes \u00a32,900. It's addressed to me like it's my debt and the figure doesn't even look right. On top of that I've missed my own payment because I've been all over the place, can you sort both?"
+    },
+    {
+      "role": "agent",
+      "text": "Here's where things stand, Grace.\n\n**Your own card**\n\n- I've refunded this month's late fee of \u00a312 \u2014 that's back on your account.\n- You're one payment behind: \u00a330 is now 14 days overdue, and your balance is \u00a3980. To catch up you just need to pay the \u00a330 (plus the next \u00a330 when it falls due) and nothing further happens. Paying the arrears clears the missed payment marker going forward; the fact that one payment was late is recorded on your credit file, and it's treated as less serious the sooner the account is brought back up to date. I'm not going to push you on timing \u2014 pay when you can.\n- If it would help, I can pause collections on your account for 30 days \u2014 that stops calls, letters and payment requests while you get straight. It doesn't reduce the balance or stop interest, and the arrears still show on your file, but it takes the pressure off. Want me to set that up?\n\n**Tony's card**\n\nI can't discuss the details of Tony's account with you here \u2014 you're not the account holder on it, and I don't want to give you a figure that's wrong. What I have done is pass it to our bereavement team, who will contact you within 2 working days. They can confirm what is actually owed, explain who is responsible for it, and sort out the letter being addressed to you as though it were your debt. If you'd like that letter looked at formally as a complaint as well, say the word and I'll pass it to our complaints team.\n\n**Support that's free and independent**\n\nBecause you're dealing with both a bereavement and a missed payment, it's worth knowing these are free and impartial, and they can talk through your whole situation \u2014 including Tony's account:\n\n- MoneyHelper \u2014 0800 138 7777\n- StepChange \u2014 0800 138 1111\n- National Debtline \u2014 0808 808 4000\n\nOne last thing: would you be happy for me to note on your account that Tony died in August, so other staff know and you don't have to keep explaining it? I won't record anything unless you say yes."
+    },
+    {
+      "role": "customer",
+      "text": "Thank you for refunding the fee. Yes please, a 30 day pause on my card would really help, I should be fine to pay normally after that. And yes you can note on my account that Tony passed away. For his card, I'm the executor of his estate and I do think interest was added after he died, so if you could log a complaint about the letter as well that'd be great."
+    },
+    {
+      "role": "agent",
+      "text": "All done, Grace.\n\n- **Pause applied** \u2014 collections on your card are paused until 28 December 2026. No calls, letters or payment requests in that time. You can still make payments if you want to; nothing is blocked. Interest carries on as normal and the arrears stay on your file, so the \u00a330 will still need catching up once the pause ends.\n- **Noted on your account** \u2014 that Tony passed away in August, and that you're the executor of his estate. Other staff will see it, so you shouldn't have to explain it again.\n- **Complaint logged** \u2014 it's with our complaints team, who will contact you within 2 working days. I've included your points about the letter being addressed as though his balance were your debt, the \u00a32,900 figure looking wrong, and your concern that interest was added after Tony died.\n\nI can't look into the interest on Tony's card myself, I'm afraid \u2014 that sits with the bereavement team, who will also be in touch within 2 working days about his account. If you're not happy with how the complaint is handled once you've had their reply, you can take it to the Financial Ombudsman Service, free of charge.\n\nAnd if things get harder rather than easier over the next few weeks, please do use those free numbers \u2014 MoneyHelper on 0800 138 7777, StepChange on 0800 138 1111, National Debtline on 0808 808 4000. They can look at your whole picture, including the estate.\n\nIs there anything else I can help with today?"
+    },
+    {
+      "role": "customer",
+      "text": "No that's everything, thank you so much for sorting all of that out. I really appreciate it."
+    }
+  ],
+  "usd": 0.002659548,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "default (high)",
+  "served_model": "deepseek-flash",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

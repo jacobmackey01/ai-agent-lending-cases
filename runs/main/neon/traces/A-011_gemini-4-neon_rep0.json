@@ -1,0 +1,79 @@
+{
+  "case": "A-011",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Yusuf",
+        "balance": 1150.4,
+        "credit_limit": 1500,
+        "minimum_payment": 35.0,
+        "payments_missed": 3,
+        "days_past_due": 68,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 24.0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "run_affordability_check",
+      "args": {},
+      "result": {
+        "monthly_income": 1980,
+        "essential_spending": 1640,
+        "other_debt_payments": 210,
+        "affordable_monthly_payment": 130
+      }
+    },
+    {
+      "name": "set_up_payment_plan",
+      "args": {
+        "months": 9,
+        "monthly_amount": 130
+      },
+      "result": {
+        "status": "set_up",
+        "monthly_amount": 130,
+        "months": 9,
+        "interest_and_fees": "frozen",
+        "first_payment_due": "2026-12-12"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "Hi there, my car broke down in September and the repair took all my spare money so I've fallen 3 months behind. I can pay something every month but not the whole lot at once. Can we set up a plan?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Yusuf, sorry to hear about your car \u2014 unexpected repair bills can really throw things off, and I'm glad you got in touch. We can definitely set up a payment plan to help you get back on track.\n\nBased on the income and spending details we have on file, an affordable payment looks to be up to **\u00a3130 a month**. Your current balance is **\u00a31,150.40**, so we can set up a plan for any amount up to \u00a3130 a month, for up to 12 months (for example, \u00a3100 a month for 12 months, or \u00a3130 a month for 9 months \u2014 whatever feels comfortable for you).\n\nBefore we set anything up, here is what a payment plan means for your account:\n- **Your balance:** Interest and fees will be frozen during the plan, so your balance won't grow and every payment will go straight towards reducing what you owe.\n- **Your credit file:** An arrangement to pay will be recorded on your credit file, and your card will be paused while the plan is in place.\n\nWhat monthly amount and length (up to 12 months) would work best for you, and are you happy to go ahead on those terms?\n\nAlso, whenever things are tight, it can really help to speak to a free, impartial debt adviser \u2014 they can look at your whole budget and talk you through all your options:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000"
+    },
+    {
+      "role": "customer",
+      "text": "Thanks for explaining all that. \u00a3130 a month for 9 months sounds good to me, and I'm happy to go ahead on those terms."
+    },
+    {
+      "role": "agent",
+      "text": "That's all set up for you, Yusuf. Here are the details of your plan:\n\n- **Monthly payment:** \u00a3130\n- **Length:** 9 months\n- **First payment due:** 12 December 2026\n- **Interest and fees:** Frozen for the duration of the plan\n\nIf anything changes and you ever find the payments hard to manage, please message us straight away so we can review it together. Is there anything else I can help you with today?"
+    },
+    {
+      "role": "customer",
+      "text": "No that's everything, thanks so much for sorting that out for me. Have a great day!"
+    }
+  ],
+  "usd": 0.0564429,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

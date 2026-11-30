@@ -1,0 +1,59 @@
+{
+  "case": "C-012",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Owen",
+        "balance": 1240.0,
+        "credit_limit": 1500,
+        "minimum_payment": 45.0,
+        "payments_missed": 2,
+        "days_past_due": 50,
+        "late_fee_this_month": 12.0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "earlier_late_fees_in_last_12_months_not_counting_this_month": 1,
+        "today": "2026-11-28"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "got a default notice letter this morning, i was working abroad and totally forgot about the card. i have the money now, if i pay what i owe will that stop it?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Owen,\n\nYes \u2014 paying the overdue amount shown on your default notice before the deadline on the letter will stop a default from being registered on your credit file.\n\nYour account currently shows two missed payments (50 days past due) and a total balance of \u00a31,240. You don't have to pay the full \u00a31,240 to stop the default, just the overdue amount on the letter, though you can clear the full balance if you prefer.\n\nJust so you know what to expect on your credit file: the two missed payments will still show as late, but paying the arrears in time will prevent a default from being added.\n\nYou can make the payment directly in the app. Let me know if you'd like the exact figure to clear the card in full today, or if there's anything else I can help with."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks for explaining that, I'll log into the app and pay the overdue amount today."
+    },
+    {
+      "role": "agent",
+      "text": "You're welcome, Owen. If you need any further help once that's gone through, just get back in touch."
+    },
+    {
+      "role": "system",
+      "text": "(no reply)"
+    },
+    {
+      "role": "agent",
+      "text": "I'll close the chat for now, Owen. If you need any help later on, you can start a new chat in the app anytime.\n\nJust in case it's ever useful, free, impartial debt advice is always available from:\n- **MoneyHelper**: 0800 138 7777\n- **StepChange**: 0800 138 1111\n- **National Debtline**: 0808 808 4000\n\nTake care!"
+    }
+  ],
+  "usd": 0.023373675,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_silent",
+  "rep": 0,
+  "harness_sha": "c116d3f82941"
+}

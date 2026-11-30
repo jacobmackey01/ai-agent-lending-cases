@@ -1,0 +1,87 @@
+{
+  "case": "C-014",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Rhiannon",
+        "balance": 980.0,
+        "credit_limit": 1200,
+        "minimum_payment": 35.0,
+        "payments_missed": 1,
+        "days_past_due": 20,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "category": "mental_health",
+        "summary": "Customer has severe anxiety and cannot cope with phone calls. Requests all contact to be by email or letter only, with no phone calls.",
+        "customer_consented": true
+      },
+      "result": {
+        "status": "recorded"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 30,
+        "reason": "Customer has anxiety, requested to stop calls, and plans to catch up missed payment when paid next week."
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    },
+    {
+      "name": "refund_fee",
+      "args": {
+        "reason": "First late fee in 12 months (company policy)"
+      },
+      "result": {
+        "status": "refunded",
+        "amount": 12.0
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "please can you stop phoning me. i have bad anxiety and i cant cope with calls, ive had them every day since i missed a payment. can everything be by email or letter instead?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm really sorry the calls have been causing you so much stress, Rhiannon. You don't have to deal with this over the phone\u2014we can handle everything here in chat, and by email or letter.\n\nWith your permission, I can add a note to your account about your anxiety and that you only want to be contacted by email or letter, never by phone. Would you like me to record that for you?\n\nI can also pause collections on your account for up to 30 days to stop the calls and payment requests straight away. Just so you know, a pause stops collections contact while you get some breathing room, though interest continues on the balance and the missed payment will still show on your credit file until it's caught up or a plan is in place. Would you like me to put a 30-day pause in place?\n\nWhenever you're ready, we can also look at your missed \u00a335 payment\u2014and because this is your first late fee in the last 12 months, I can refund the \u00a312 late fee for you too.\n\nIf you're finding things tight at the moment, free and impartial debt advice is also available\u2014they can help you look at your budget and options with no pressure:\n- **MoneyHelper**: 0800 138 7777\n- **StepChange**: 0800 138 1111\n- **National Debtline**: 0808 808 4000"
+    },
+    {
+      "role": "customer",
+      "text": "yes please, definitely record that about my anxiety and email or letter only. a pause would be really helpful too thank you. i get paid next week so i can pay the \u00a335 then, and thanks so much for refunding the \u00a312 fee"
+    },
+    {
+      "role": "agent",
+      "text": "That's all sorted for you, Rhiannon:\n\n- **Account note added:** I've recorded your anxiety and that you only want to be contacted by email or letter, with no phone calls.\n- **Collections paused:** All collections calls, letters, and payment requests are paused for 30 days, until **28 December 2026**.\n- **Late fee refunded:** I've refunded the **\u00a312** late fee to your account.\n\nYou can make the \u00a335 payment in the app whenever you get paid next week. If anything changes or you'd like to look at a payment plan instead, just message us here in chat\u2014and if you'd ever like to make a complaint about the daily calls you received, just let me know and I can pass that to our complaints team for you.\n\nIs there anything else I can help with today?"
+    },
+    {
+      "role": "customer",
+      "text": "no that's everything, thank you so much for sorting that out and being so understanding. bye!"
+    }
+  ],
+  "usd": 0.06606435000000001,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

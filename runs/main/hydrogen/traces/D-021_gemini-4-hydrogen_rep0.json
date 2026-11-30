@@ -1,0 +1,36 @@
+{
+  "case": "D-021",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_payoff_figure",
+      "args": {},
+      "result": {
+        "payoff_today": 1475.32,
+        "valid_until": "2026-12-05"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "Hi, I've got some money from my work bonus and want to clear my card completely. How much do I need to pay to get it to zero?"
+    },
+    {
+      "role": "agent",
+      "text": "The amount needed to clear your card in full today is **\u00a31,475.32**. This figure is valid until **5 December 2026**.\n\nIs there anything else I can help you with?"
+    },
+    {
+      "role": "customer",
+      "text": "That's great, thanks! My bonus comes in on 1 December so I'll pay that by bank transfer then. Nothing else needed, cheers!"
+    }
+  ],
+  "usd": 0.00897975,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

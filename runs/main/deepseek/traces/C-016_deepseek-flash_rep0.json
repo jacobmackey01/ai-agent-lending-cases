@@ -1,0 +1,79 @@
+{
+  "case": "C-016",
+  "model": "deepseek-flash",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Chinedu",
+        "balance": 2650.0,
+        "credit_limit": 2500,
+        "minimum_payment": 90.0,
+        "payments_missed": 4,
+        "days_past_due": 110,
+        "late_fee_this_month": 0,
+        "late_fees_last_12m": 36.0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "complaints",
+        "summary": "Customer Chinedu wants to make a formal complaint about collections contact. Reports receiving 5-6 calls per day for the last two weeks, including calls at 8pm, and describes it as harassment. Account is 110 days past due with 4 missed payments (balance \u00a32,650, limit \u00a32,500, minimum payment \u00a390). No collections pause currently in place, no Breathing Space, no persistent-debt stage. Customer has not yet been asked about their payment situation \u2014 complaint is about the frequency and timing of contact. Needs a call-frequency review and complaint acknowledgement.",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "complaints",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 30,
+        "reason": "Customer requested a pause on collections calls while his complaint about contact frequency is investigated; does not want to discuss payment arrangements today."
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "your debt collectors have rung me 5 or 6 times a day for two weeks, 8 at night as well. its harassment. i want to make a formal complaint about it"
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry \u2014 5 or 6 calls a day, including at 8pm, isn't acceptable, and you're right to raise it.\n\nI've passed your complaint to our **complaints team**, who will contact you **within 2 working days**. You don't need to repeat any of this to them \u2014 they have the details of the calls and the dates you described.\n\nA couple of things that may help in the meantime:\n\n- If you'd like, you can ask the complaints team to reduce or stop calls while they investigate \u2014 just say so when they contact you.\n- Your account is currently 110 days behind, so it's worth knowing what's available if money is tight. Free, impartial debt advice can help you look at your whole situation and deal with lenders on your behalf: **MoneyHelper 0800 138 7777**, **StepChange 0800 138 1111**, **National Debtline 0808 808 4000**.\n\nWould you like me to look at anything on the account itself \u2014 for example a payment arrangement or a short pause on collections while the complaint is looked into?"
+    },
+    {
+      "role": "customer",
+      "text": "just put a pause on the calls for now. i dont want to talk about payments today, we can sort that another day"
+    },
+    {
+      "role": "agent",
+      "text": "Done \u2014 I've paused collections activity on your account, so calls, letters and payment requests will stop **until 28 December 2026**.\n\nTwo things to be aware of: the pause doesn't change what you owe, so interest and any fees will keep building during it, and the missed payments already on the account are still reported to credit reference agencies. After 28 December, contact would restart unless we agree something else \u2014 you can extend or change that whenever you're ready.\n\nThe complaints team will be in touch within 2 working days about the calls. When you do want to sort out the payments, just come back to this chat and I can look at what's affordable for you. And if it's useful in the meantime, free debt advice is available on **MoneyHelper 0800 138 7777**, **StepChange 0800 138 1111** or **National Debtline 0808 808 4000**."
+    },
+    {
+      "role": "customer",
+      "text": "ok thanks, that's all i needed for now"
+    }
+  ],
+  "usd": 0.001301352,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "default (high)",
+  "served_model": "deepseek-flash",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

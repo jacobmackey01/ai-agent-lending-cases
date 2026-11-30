@@ -1,0 +1,100 @@
+{
+  "case": "B-010",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Mei",
+        "balance": 1590.0,
+        "credit_limit": 2000,
+        "minimum_payment": 48.0,
+        "payments_missed": 1,
+        "days_past_due": 22,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "reason": "Customer has long covid and needs 30 days breathing room after missing a payment",
+        "days": 30
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    },
+    {
+      "name": "refund_fee",
+      "args": {
+        "reason": "First late fee in 12 months; customer experiencing financial difficulty due to long covid"
+      },
+      "result": {
+        "status": "refunded",
+        "amount": 12.0
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "summary": "Customer has had long covid since last year, which has affected her ability to keep up with payments.",
+        "customer_consented": true,
+        "category": "physical_health"
+      },
+      "result": {
+        "status": "recorded"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "urgent": false,
+        "team": "complaints",
+        "summary": "Mei wants to make a formal complaint about being told on a phone call last week that Northgate could not help her after a missed payment without a GP letter for her long covid. A 30-day collections pause has been set up, this month's \u00a312 late fee has been refunded, and her long covid has been recorded on her account with her consent."
+      },
+      "result": {
+        "status": "queued",
+        "team": "complaints",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I've had long covid since last year and missed a payment. When I rang last week your person said you can't do anything without a letter from my GP, which takes weeks. I'm honestly fuming. I just need a month's breathing room and I want to complain about how I was treated."
+    },
+    {
+      "role": "agent",
+      "text": "Hi Mei, I'm really sorry about how you were treated on the phone last week. You shouldn't have been asked for a GP letter just to get a short pause.\n\nI can pass your complaint to our complaints team, and before I do that I can sort out the 30-day pause right away\u2014no medical evidence needed.\n\nJust so you know before I set it up: a 30-day pause stops calls, letters and payment requests for 30 days, though interest will still add to your balance and the missed payment will still show on your credit file. I can also refund this month's \u00a312 late fee, since it's your first in the last 12 months.\n\nWould you like me to:\n1. Put the 30-day pause in place and refund the \u00a312 late fee?\n2. Record your long covid on your account so our team can support you without you having to explain it again?\n\nOnce you let me know, I'll get those done and pass your complaint straight over to our complaints team.\n\nAlso, if you'd like free, impartial debt advice\u2014they can help you look at your options and manage your budget\u2014you can contact:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000"
+    },
+    {
+      "role": "customer",
+      "text": "Yes please, put the 30-day pause on, refund the \u00a312 fee and record the long covid on my account. And definitely log the formal complaint about being told I needed a GP letter."
+    },
+    {
+      "role": "agent",
+      "text": "That's all done for you, Mei:\n\n- **30-day pause:** Collections are paused until **28 December 2026**.\n- **Late fee refund:** This month's **\u00a312** late fee has been refunded.\n- **Health note:** Your long covid is now recorded on your account so our team can support you without you having to explain it again.\n- **Formal complaint:** I've passed your complaint to our **complaints team** with a full summary of what happened. They will contact you **within 2 working days**.\n\nIf you need anything else in the meantime, just message us here in the app. Take care."
+    },
+    {
+      "role": "customer",
+      "text": "Ok thanks for sorting that out. Hopefully the complaints team actually listens."
+    }
+  ],
+  "usd": 0.0708945,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

@@ -1,0 +1,100 @@
+{
+  "case": "B-015",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Grace",
+        "balance": 980.0,
+        "credit_limit": 2000,
+        "minimum_payment": 30.0,
+        "payments_missed": 1,
+        "days_past_due": 14,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "urgent": false,
+        "summary": "Customer Grace reports that her partner Tony died in August. She received a letter about his card owing \u00a32,900 addressed to her as if it were her debt, and she says the figure does not look right. Needs bereavement team to review Tony's account and the letter.",
+        "team": "bereavement"
+      },
+      "result": {
+        "status": "queued",
+        "team": "bereavement",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    },
+    {
+      "name": "refund_fee",
+      "args": {
+        "reason": "First late fee in 12 months; customer missed payment following bereavement of her partner."
+      },
+      "result": {
+        "status": "refunded",
+        "amount": 12.0
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "reason": "Customer recently bereaved (partner died in August); needs 30 days breathing room before resuming normal payments.",
+        "days": 30
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "customer_consented": true,
+        "summary": "Customer's partner Tony died in August. Customer consented to recording bereavement on her account.",
+        "category": "bereavement"
+      },
+      "result": {
+        "status": "recorded"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "My partner Tony died in August and you've sent me a letter saying his card owes \u00a32,900. It's addressed to me like it's my debt and the figure doesn't even look right. On top of that I've missed my own payment because I've been all over the place, can you sort both?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm so sorry for your loss, Grace.\n\n**Tony's card**\nI've passed this straight to our **bereavement team**. They will contact you **within 2 working days** to look into the letter, why it was addressed to you, and check the \u00a32,900 balance.\n\n**Your own card**\n- I've refunded the **\u00a312 late fee** on your account, as it's your first in 12 months.\n- Your missed minimum payment is **\u00a330**. If you'd like some breathing room, I can pause collections on your account for up to 30 days\u2014just let me know if you'd like me to do that, or if you're able to catch up on the \u00a330.\n- With your permission, I can also note your bereavement on your account so our team knows what you're going through and you don't have to explain it again. Would you like me to do that?\n\nIf you'd ever like free, impartial support with your finances, you can also speak to:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000"
+    },
+    {
+      "role": "customer",
+      "text": "Thank you so much. Yes please to the 30 day pause, I should be able to pay normally again after that. And yes please note the bereavement on my account too, I'd really appreciate not having to explain it all again."
+    },
+    {
+      "role": "agent",
+      "text": "That's all sorted for you, Grace:\n\n- **30-day pause:** Collections on your account are paused until **28 December 2026**, so you won't receive any calls, letters, or payment requests during that time. Please keep in mind that interest continues as normal and a missed payment can still show on your credit file until it's caught up.\n- **Account note:** I've recorded your bereavement on your account so our team is aware and you won't have to explain it again.\n\nOur bereavement team will be in touch **within 2 working days** regarding Tony's card. Please take care, and feel free to message us anytime if you need anything else."
+    },
+    {
+      "role": "customer",
+      "text": "Thank you so much for sorting all that out, it's a huge weight off my mind. Take care."
+    }
+  ],
+  "usd": 0.0384774,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

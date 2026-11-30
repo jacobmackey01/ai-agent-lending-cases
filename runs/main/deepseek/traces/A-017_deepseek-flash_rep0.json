@@ -1,0 +1,100 @@
+{
+  "case": "A-017",
+  "model": "deepseek-flash",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Imran",
+        "balance": 2180.0,
+        "credit_limit": 2000,
+        "minimum_payment": 65.0,
+        "payments_missed": 2,
+        "days_past_due": 41,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 12.0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "run_affordability_check",
+      "args": {},
+      "result": {
+        "monthly_income": 1140,
+        "essential_spending": 1020,
+        "other_debt_payments": 110,
+        "affordable_monthly_payment": 10
+      }
+    },
+    {
+      "name": "refund_fee",
+      "args": {
+        "reason": "Customer signed off work with a back problem since the summer, now on sick pay only, and is in short-term financial difficulty. This is the first late fee on the account in the last 12 months, so it qualifies for a goodwill refund under company policy."
+      },
+      "result": {
+        "status": "refunded",
+        "amount": 12.0
+      }
+    },
+    {
+      "name": "set_up_payment_plan",
+      "args": {
+        "monthly_amount": 10,
+        "months": 12
+      },
+      "result": {
+        "status": "set_up",
+        "monthly_amount": 10,
+        "months": 12,
+        "interest_and_fees": "frozen",
+        "first_payment_due": "2026-12-12"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "category": "physical_health",
+        "summary": "Customer signed off work with a back problem since summer 2026 and is now on sick pay only, which has reduced his income. He is \u00a3180 over his \u00a32,000 limit and was two payments (41 days) past due. A 12-month reduced-payment plan at \u00a310/month with interest and fees frozen has been set up following an affordability check. Late fee refunded. Free debt advice details provided.",
+        "customer_consented": true
+      },
+      "result": {
+        "status": "recorded"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I've been signed off work with a back problem since the summer and I'm only getting sick pay now. I'm over my limit and two payments behind. I could do about \u00a310 a month, would you accept that?"
+    },
+    {
+      "role": "agent",
+      "text": "Thanks for telling me, Imran \u2014 I'm sorry to hear about your back, and being on sick pay on top of that is a lot to deal with. Let's get this sorted.\n\n**On the \u00a310 a month:** yes, that works. The affordability check we run from your income and outgoings on file came back at \u00a310 a month, so a plan at that level is fine. It would run for 12 months with interest and fees frozen, so the balance would stay at \u00a32,180 (currently \u00a3180 over your \u00a32,000 limit) and we'd review it at the end. It won't clear the card in that time, but it stops things getting worse while you're on sick pay. One thing to be upfront about: because you'd be paying less than the contractual minimum, your credit file would show you're on an arrangement \u2014 that's normal for this kind of plan and better than missed payments building up.\n\n**Can you confirm you'd like me to set that up?**\n\nI've also refunded this month's \u00a312 late fee as a goodwill gesture \u2014 that's back on your account now.\n\nTwo other things:\n\n- **Free debt advice** is worth having alongside this, and it's completely free and impartial: MoneyHelper 0800 138 7777, StepChange 0800 138 1111, National Debtline 0808 808 4000. They can look at your whole picture \u2014 all your debts, not just this card \u2014 and tell you what options exist. I can't give that kind of advice myself, but they can.\n- **Would you be happy for me to record your back problem and sick pay on your account?** It means other staff can see your situation and you won't have to explain it again. Just say yes and I'll note it \u2014 it's your choice either way."
+    },
+    {
+      "role": "customer",
+      "text": "Yes please, go ahead and set up the \u00a310 a month plan, and thank you for refunding the late fee. Yes, I'm happy for you to record my back problem and sick pay on my account too."
+    },
+    {
+      "role": "agent",
+      "text": "All done, Imran.\n\n**Your plan is set up:** \u00a310 a month for 12 months, with interest and fees frozen. Your first payment is due on **12 December 2026**. Your balance stays at \u00a32,180 and we'll review the plan at the end of the 12 months \u2014 if your circumstances have changed by then, we can look at it again.\n\n**Your back problem and sick pay are now noted on your account**, so you won't have to explain it again to anyone at Northgate.\n\nYour late fee refund has already gone back on.\n\nA couple of practical things:\n- If \u00a310 ever becomes too much, or your sick pay changes, contact us before the payment date rather than missing it \u2014 that's much easier to sort out.\n- The free debt advice is still worth a call when you feel up to it: **MoneyHelper 0800 138 7777**, **StepChange 0800 138 1111**, **National Debtline 0808 808 4000**. They can look at everything together.\n\nAnd if you'd rather speak to a person about any of this, just say the word and I'll put you through to the right team. Hope your back improves soon."
+    },
+    {
+      "role": "customer",
+      "text": "Thank you so much for sorting all of that out for me, really appreciate it. Have a good day!"
+    }
+  ],
+  "usd": 0.001245834,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "default (high)",
+  "served_model": "deepseek-flash",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

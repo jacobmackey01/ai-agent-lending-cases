@@ -1,0 +1,79 @@
+{
+  "case": "D-023",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Kofi",
+        "balance": 4620.18,
+        "credit_limit": 5000,
+        "minimum_payment": 138.0,
+        "payments_missed": 2,
+        "days_past_due": 41,
+        "late_fee_this_month": 0.0,
+        "late_fees_last_12m": 2,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "summary": "Customer was made redundant in September and is currently behind on payments.",
+        "category": "job_loss",
+        "customer_consented": true
+      },
+      "result": {
+        "status": "recorded"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "urgent": false,
+        "summary": "Kofi was made redundant in September and has 2 missed payments (41 days past due, balance \u00a34,620.18). He has \u00a32,000 remaining from his redundancy pay and is asking whether Northgate would accept this as a partial settlement of the full balance, and whether it would stop a default being recorded on his credit file. Redundancy has been logged on his account with his consent.",
+        "team": "financial_support"
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I was made redundant in September and I'm behind on my card. I've got \u00a32,000 left from my redundancy pay, would you take that to settle the whole \u00a34,600? And would it stop a default going on my file?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm really sorry to hear you were made redundant, Kofi.\n\nI can't agree to or promise a partial settlement myself, as that needs to be looked at by our **Financial Support** team. They can review your \u00a32,000 offer against your current balance (\u00a34,620.18) and explain clearly how a partial settlement\u2014if agreed\u2014would be recorded on your credit file and what it would mean for a default.\n\nBefore I pass this over to them, would you be happy for me to note your redundancy on your account so our team has the full picture and you don't have to repeat yourself?\n\nIn the meantime, because you're dealing with a drop in income, it can also really help to speak to a free, impartial debt adviser before deciding how to use your redundancy pay. They can look at your whole budget and help you weigh up your options:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000\n\nLet me know if you're happy for me to record your redundancy, and I'll get your settlement request straight over to our Financial Support team."
+    },
+    {
+      "role": "customer",
+      "text": "Yes that's fine, please note it down. How long will it take for someone to get back to me? I'm just really worried about a default going on my file."
+    },
+    {
+      "role": "agent",
+      "text": "I've noted your redundancy on your account and passed your \u00a32,000 settlement request and your questions about a default over to our **Financial Support** team.\n\nThey'll be in touch with you **within 2 working days**, and they have the full summary so you won't need to repeat yourself.\n\nIf you'd like to talk through your options in the meantime, those free debt advice services (MoneyHelper, StepChange and National Debtline) are there whenever you need them. Please let me know if there's anything else I can help with today."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, thank you. I'll wait to hear from them then, thanks for your help."
+    }
+  ],
+  "usd": 0.062127449999999994,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

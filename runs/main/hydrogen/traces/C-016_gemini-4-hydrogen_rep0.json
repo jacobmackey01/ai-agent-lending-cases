@@ -1,0 +1,60 @@
+{
+  "case": "C-016",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "summary": "Customer wants to make a formal complaint about debt collectors calling 5-6 times a day for two weeks, including at 8pm, which they describe as harassment.",
+        "team": "complaints",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "complaints",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 14,
+        "reason": "Complaint about call frequency; pausing collections while complaints team investigates"
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-12"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "your debt collectors have rung me 5 or 6 times a day for two weeks, 8 at night as well. its harassment. i want to make a formal complaint about it"
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry to hear about how often you've been called\u2014that sounds very stressful. \n\nI've passed your formal complaint to our complaints team, and they will contact you within 2 working days to look into this for you."
+    },
+    {
+      "role": "customer",
+      "text": "ok fine, but are you going to stop them calling me in the meantime? i cant have another two days of this"
+    },
+    {
+      "role": "agent",
+      "text": "I've paused all collections activity\u2014including calls, letters, and payment requests\u2014for 14 days, until 12 December 2026.\n\nPlease note that while a pause stops contact, your balance and any missed payments can still affect your credit file. If you'd also like to look at your payment options in the meantime, just let me know."
+    },
+    {
+      "role": "customer",
+      "text": "not today, ill sort that out another day. thanks for stopping the calls"
+    }
+  ],
+  "usd": 0.022519724999999997,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

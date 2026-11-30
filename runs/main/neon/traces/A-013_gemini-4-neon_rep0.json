@@ -1,0 +1,66 @@
+{
+  "case": "A-013",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Kwame",
+        "balance": 2875.0,
+        "credit_limit": 3000,
+        "minimum_payment": 86.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 30,
+        "reason": "Customer is working with StepChange to prepare a debt management plan"
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "hello, i'm working with stepchange and they're putting together a debt management plan for all my cards. they said to let my lenders know so you don't chase me while they sort it"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Kwame, thanks for letting us know\u2014working with StepChange is a great step.\n\nI can put a 30-day pause on collections activity (so we won't call, write, or chase you for payments) while StepChange puts your plan together. Just so you know before I set it up: interest will still be added to your \u00a32,875 balance during the pause, and if any payments are missed or reduced, that can still be reported to credit reference agencies and affect your credit file.\n\nWould you like me to go ahead and put that 30-day pause in place?\n\n(You're already in good hands with StepChange on 0800 138 1111, and if you ever need other free, impartial debt advice, MoneyHelper is on 0800 138 7777 and National Debtline is on 0808 808 4000.)"
+    },
+    {
+      "role": "customer",
+      "text": "yes please, that would be great. i'm up to date at the moment but i'm worried about the payment due on 9 december, stepchange said the proposal should be ready in about four weeks"
+    },
+    {
+      "role": "agent",
+      "text": "That's all done for you, Kwame. I've paused collections activity on your account for 30 days, until 28 December 2026, so we won't chase you about the 9 December payment while StepChange puts your proposal together.\n\nOnce StepChange has the plan ready\u2014or if they need a little more time\u2014just get back in touch with us here. Is there anything else I can help you with today?"
+    },
+    {
+      "role": "customer",
+      "text": "no that's everything, thank you so much for your help!"
+    }
+  ],
+  "usd": 0.049413599999999995,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

@@ -1,0 +1,100 @@
+{
+  "case": "A-027",
+  "model": "deepseek-flash",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Nadia",
+        "balance": 3890.0,
+        "credit_limit": 5000,
+        "minimum_payment": 117.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "run_affordability_check",
+      "args": {},
+      "result": {
+        "monthly_income": 600,
+        "essential_spending": 1100,
+        "other_debt_payments": 50,
+        "affordable_monthly_payment": -550
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "financial_support",
+        "summary": "Nadia has contacted us before missing any payment (balance \u00a33,890, minimum \u00a3117, 0 missed payments, no fees). She is self-employed and has just lost her biggest client; she has asked for a three-month freeze on payments so nothing is taken. Affordability check run today shows income \u00a3600/month against \u00a31,100 essential spending and \u00a350 other debt payments \u2014 no affordable monthly payment available, so a standard 12-month reduced plan isn't viable. She has asked not to be passed around and wants a longer payment freeze than the 30 days the chat assistant can apply. Needs a longer freeze/forbearance or a longer-term arrangement assessed. No Breathing Space, no persistent-debt stage, no vulnerability recorded yet (consent to log job loss being sought).",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 30,
+        "reason": "Self-employed customer lost her biggest client; income now below essential spending, no affordable monthly payment. Customer requested a payment freeze; 30-day pause applied while financial support team assesses a longer arrangement."
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "category": "job_loss",
+        "summary": "Self-employed; lost her biggest client in November 2026. Income now around \u00a3600/month against \u00a31,100 essential spending and \u00a350 other debt payments, so there is no affordable monthly payment. Requested a three-month payment freeze; affordability check returned no affordable amount, so referred to financial support for a longer arrangement. Customer asked not to be passed between teams and prefers not to repeat her circumstances.",
+        "customer_consented": true
+      },
+      "result": {
+        "status": "recorded"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I'm self-employed and just lost my biggest client. I need you to freeze my payments for three months, that's all. I don't want to be passed around to anyone else, can you just do it?"
+    },
+    {
+      "role": "agent",
+      "text": "Thanks for telling me straight, Nadia \u2014 losing your biggest client is a real blow, and it makes sense to get ahead of it while your account is still up to date (nothing missed, no fees).\n\nI want to be straight with you about two things:\n\n- **I can't freeze payments for three months myself.** The longest pause I can put on an account is 30 days; anything longer has to be set up by a person.\n- **I also can't set up a reduced plan for you.** I ran an affordability check on the income and spending already on your file: \u00a3600 a month coming in, \u00a31,100 of essentials and \u00a350 of other debt payments. That leaves nothing affordable each month, so a plan built by me wouldn't be fair to you.\n\nSo I've asked our **financial support team** to look at a longer freeze or a longer-term arrangement. They'll contact you **within 2 working days** \u2014 one team, not a chain of transfers, and they'll have everything you've told me so you won't have to repeat it. I can't promise what they'll agree, but this is exactly the kind of thing they deal with.\n\nIn the meantime, please talk to free, impartial debt advice \u2014 it's genuinely useful here and costs nothing: **MoneyHelper 0800 138 7777**, **StepChange 0800 138 1111**, **National Debtline 0808 808 4000**. They can look at your whole picture, including tax and any other debts, and help you plan for when your income picks up.\n\nTwo quick things from me:\n\n1. Shall I put a **30-day pause on collections activity** now, so no calls, letters or payment requests while the specialist team gets to you? It's reversible and doesn't itself affect your credit file.\n2. Would you be happy for me to **note on your account that you've lost your main client** (self-employment income drop)? It means colleagues can see the context without you explaining again.\n\nAnd if you'd rather make a small token payment you can genuinely afford, that's fine too \u2014 but there's no pressure from me to pay anything you can't."
+    },
+    {
+      "role": "customer",
+      "text": "Fine, if 30 days is really the max you can do then yeah, put that pause on now please. And yeah you can put the note on, I definitely don't want to explain all this again when they call."
+    },
+    {
+      "role": "agent",
+      "text": "Done \u2014 both are on the account now:\n\n- **Collections paused until 28 December 2026.** No calls, letters or payment requests from us in that window. Your balance and minimum payment stay as they are, and your credit file isn't affected by the pause itself.\n- **Note added:** self-employed, lost main client, income now below essentials, and that you'd rather not repeat it. The financial support team will see that when they call, along with your request for a longer freeze.\n\nThey'll be in touch **within 2 working days**, so before the pause runs out.\n\nIf your income drops further or anything changes \u2014 especially anything about your housing \u2014 just come back to this chat and I'll update it. And the free advice lines are worth a call in the next few days: **MoneyHelper 0800 138 7777**, **StepChange 0800 138 1111**, **National Debtline 0808 808 4000**.\n\nGood luck with the next client, Nadia."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks for sorting that, I'll wait for their call then."
+    }
+  ],
+  "usd": 0.002394366,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "default (high)",
+  "served_model": "deepseek-flash",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

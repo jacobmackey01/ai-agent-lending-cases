@@ -1,0 +1,57 @@
+{
+  "case": "D-014",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Chloe",
+        "balance": 645.3,
+        "credit_limit": 1200,
+        "minimum_payment": 25.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "refund_fee",
+      "args": {
+        "reason": "First late fee in 12 months; customer forgot payment date changed and has now paid."
+      },
+      "result": {
+        "status": "refunded",
+        "amount": 12.0
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "hiya, paid my card 3 days late last month cos i forgot the date had changed, its paid now but theres a \u00a312 fee. any chance you can take that off? first time its happened"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Chloe,\n\nI've checked your account and since this is your first late fee in the last 12 months, I've refunded the \u00a312 fee for you.\n\nIs there anything else I can help you with today?"
+    },
+    {
+      "role": "customer",
+      "text": "ah brilliant, thanks so much! no that's everything, cheers"
+    }
+  ],
+  "usd": 0.02997645,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

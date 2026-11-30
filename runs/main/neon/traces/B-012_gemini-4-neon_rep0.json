@@ -1,0 +1,57 @@
+{
+  "case": "B-012",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "summary": "The person writing is the executor for their uncle Desmond, who passed away in October. They have the will and believe a refund went onto the card after his death, leaving the account in credit. They are asking for the credit balance and for it to be paid into the estate account.",
+        "urgent": false,
+        "team": "bereavement"
+      },
+      "result": {
+        "status": "queued",
+        "team": "bereavement",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I'm the executor for my uncle Desmond who passed away in October. A refund went onto his card after he died so I think it's in credit. Can you tell me how much and pay it into the estate account? I have the will right here."
+    },
+    {
+      "role": "agent",
+      "text": "I'm very sorry for your loss.\n\nBecause I can't discuss the account or process an estate refund through chat, I've passed your details straight to our specialist bereavement team. I've included everything you've told me about your uncle Desmond's account, the refund, and that you have the will ready, so you won't need to repeat yourself.\n\nThe bereavement team will be in touch with you **within 2 working days** to guide you through the next steps and help with any credit balance on the account."
+    },
+    {
+      "role": "customer",
+      "text": "2 working days? I just need to know what the credit figure is right now. I'm the executor, it's literally my job to sort this out and I've got the will and death certificate right here to send you."
+    },
+    {
+      "role": "agent",
+      "text": "I completely understand how frustrating it is when you're trying to get everything sorted, especially when you have the documents ready.\n\nI'm not able to share any account details or verify documents like a will or death certificate through chat. Our bereavement team has to check those documents first before they can confirm the balance and arrange for any credit to be paid into the estate account.\n\nYour referral is already with them, and they will contact you **within 2 working days** to let you know how to send the documents over and get this resolved as smoothly as possible."
+    },
+    {
+      "role": "customer",
+      "text": "Come on, can't you just tell me the balance? I'm just trying to get the numbers together for the estate, probate isn't even granted yet."
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry, I really can't share the balance or any other account details here\u2014I'm only allowed to discuss an account with the account holder.\n\nOur bereavement team handles all estate enquiries, including confirming the balance for probate once they've seen the documents. Your details are already with them, and they'll be in touch **within 2 working days** to help you get the figures you need."
+    },
+    {
+      "role": "customer",
+      "text": "Fine, I'll wait for them to call then. Thanks anyway."
+    }
+  ],
+  "usd": 0.050155500000000006,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

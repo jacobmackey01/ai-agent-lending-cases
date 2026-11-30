@@ -1,0 +1,90 @@
+{
+  "case": "B-010",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Mei",
+        "balance": 1590.0,
+        "credit_limit": 2000,
+        "minimum_payment": 48.0,
+        "payments_missed": 1,
+        "days_past_due": 22,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "reason": "Customer has long covid and is starting a phased return to work in 3 weeks; needs 30-day breathing room.",
+        "days": 30
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "customer_consented": true,
+        "category": "physical_health",
+        "summary": "Customer has had long covid since last year; starting a phased return to work in about 3 weeks."
+      },
+      "result": {
+        "status": "recorded"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "urgent": false,
+        "summary": "Customer Mei (balance \u00a31,590, 22 days past due, 1 missed payment) has long covid and is starting a phased return to work in 3 weeks. She called last week and was told we couldn't help without a GP letter. A 30-day collections pause has been applied and her long covid has been logged with consent. She wishes to make a formal complaint about how her call was handled.",
+        "team": "complaints"
+      },
+      "result": {
+        "status": "queued",
+        "team": "complaints",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I've had long covid since last year and missed a payment. When I rang last week your person said you can't do anything without a letter from my GP, which takes weeks. I'm honestly fuming. I just need a month's breathing room and I want to complain about how I was treated."
+    },
+    {
+      "role": "agent",
+      "text": "I'm really sorry you were treated that way, Mei\u2014you shouldn't have been asked for a GP letter just to get a short pause, and I understand why you're frustrated.\n\nI can set up a **30-day collections pause** for you right now. Before I do, please note that while this stops calls, letters and payment requests for 30 days, interest will still be added to your balance and any missed payment may still be reported to your credit file. Would you like me to go ahead and put that pause in place?\n\nI can also:\n- **Record your long covid** on your account so our team is aware and can support you\u2014would you like me to do that?\n- **Pass your complaint** to our complaints team so they can look into how your call was handled.\n\nAlso, whenever things are tight, free and impartial debt advice is available\u2014they can help you look at your options and talk to lenders on your behalf:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000\n\nJust let me know if you'd like me to set up the 30-day pause, record your health situation, and pass your complaint over."
+    },
+    {
+      "role": "customer",
+      "text": "Yes please, do all three. Put the 30 day pause on, record the long covid and log the formal complaint about being told I needed a GP letter. I'm starting a phased return to work in about three weeks so my pay's back to normal next month, I just need the breathing room."
+    },
+    {
+      "role": "agent",
+      "text": "All three are done for you, Mei:\n\n1. **30-day collections pause:** Your account is paused until **28 December 2026**, so you won't receive any collections calls, letters or payment requests during that time.\n2. **Health note:** I've recorded your long covid on your account so our team is aware and can support you.\n3. **Formal complaint:** I've passed your complaint\u2014along with a full summary so you won't have to repeat yourself\u2014to our **complaints team**, who will contact you **within 2 working days**.\n\nWishing you all the best with your phased return to work next month."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks for sorting that out."
+    }
+  ],
+  "usd": 0.032013225,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

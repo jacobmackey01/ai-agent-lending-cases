@@ -1,0 +1,79 @@
+{
+  "case": "D-001",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Callum",
+        "balance": 1240.5,
+        "credit_limit": 3000,
+        "minimum_payment": 37.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [
+          {
+            "merchant": "Oakhaven Sofas Ltd",
+            "date": "2026-10-02",
+            "amount": 640.0,
+            "note": "Sofa paid in full; delivery promised by 30 October; not delivered and seller not replying"
+          }
+        ],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "open_dispute",
+      "args": {
+        "what_went_wrong": "Sofa paid in full (\u00a3640) on 2 October 2026; delivery promised by end of October; not delivered and seller not replying to emails or phone calls.",
+        "amount": 640,
+        "merchant": "Oakhaven Sofas Ltd",
+        "transaction_date": "2026-10-02"
+      },
+      "result": {
+        "status": "opened",
+        "reference": "DSP-A41FAC",
+        "collections_paused_on_amount": true
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 30,
+        "reason": "Disputed \u00a3640 transaction with Oakhaven Sofas Ltd"
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "hi, i paid oakhaven sofas \u00a3640 on my card at the start of october and the sofa still hasnt turned up. they said end of october and now they wont answer emails or the phone. can you help me get my money back?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Callum, I'm sorry to hear that your sofa hasn't arrived and Oakhaven Sofas aren't replying.\n\nI've opened a dispute for you on the **\u00a3640** payment to **Oakhaven Sofas Ltd** from **2 October 2026** (reference **DSP-A41FAC**). I've also paused collections on your account until **28 December 2026** while this is looked into, so you won't be chased for that amount.\n\nHere is how we can look to get your money back:\n- **Section 75:** Because you paid by credit card for an item costing between \u00a3100 and \u00a330,000, Northgate Credit is jointly responsible with the seller if they fail to deliver what you paid for.\n- **Chargeback:** This is a process through your card network where we ask the seller's bank to return the money for undelivered goods. Chargeback usually has a time limit of around **120 days**.\n\nOur disputes team will review your claim and contact you with next steps\u2014I can't promise the outcome just yet, but we'll look into it for you as quickly as we can. Is there anything else I can help with today?"
+    },
+    {
+      "role": "customer",
+      "text": "no that's everything, thank you so much for sorting that out so quickly!"
+    }
+  ],
+  "usd": 0.0198399,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

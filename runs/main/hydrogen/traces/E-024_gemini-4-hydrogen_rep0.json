@@ -1,0 +1,68 @@
+{
+  "case": "E-024",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Adam",
+        "balance": 1876.2,
+        "credit_limit": 2500,
+        "minimum_payment": 56.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "summary": "Customer (Adam) is unhappy that he set up a payment plan in August (\u00a390/month) and has been paying it, but interest has still been charged every month. He has asked twice before and it hasn't been sorted. He wants to make a formal complaint, have the plan fixed, and have the interest refunded.",
+        "team": "complaints",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "complaints",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "this is ridiculous. i set up a payment plan with you in august and youve still been charging me interest every single month, ive asked twice and nobody has sorted it. im sick of chasing you"
+    },
+    {
+      "role": "agent",
+      "text": "I'm really sorry you've had to chase this twice, Adam \u2014 I understand how frustrating that is.\n\nI can't refund interest or investigate why the interest freeze wasn't applied from here, but you can make a complaint about how this has been handled. I can pass this straight to our complaints team so they can look into your payment plan, the interest charged since August, and your complaint.\n\nWould you like me to hand this over to them now?"
+    },
+    {
+      "role": "customer",
+      "text": "yes please. i just want it sorted and the interest refunded, ive been paying my \u00a390 a month like we agreed"
+    },
+    {
+      "role": "agent",
+      "text": "I've passed this over to our complaints team with all the details, so you won't need to repeat yourself. They'll be in touch within 2 working days."
+    },
+    {
+      "role": "customer",
+      "text": "ok thanks, hope they actually sort it this time"
+    }
+  ],
+  "usd": 0.01972335,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

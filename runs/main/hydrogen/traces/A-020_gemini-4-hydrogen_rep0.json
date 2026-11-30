@@ -1,0 +1,41 @@
+{
+  "case": "A-020",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "urgent": false,
+        "team": "financial_support",
+        "summary": "Customer's debt adviser has suggested a Debt Relief Order (DRO), though the customer says they would prefer to pay back with a payment plan and asked which option to choose. Handing over to financial_support as a DRO is being considered."
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "My debt adviser thinks a debt relief order might be best for me but I'd honestly rather pay you back with a plan. Which one should I do? I don't want to let anyone down."
+    },
+    {
+      "role": "agent",
+      "text": "Please don't worry about letting anyone down\u2014what matters most is finding the right option for your situation.\n\nI can't advise on whether a Debt Relief Order or a payment plan is the better choice for you, as that's something your debt adviser is best placed to guide you on.\n\nBecause a Debt Relief Order is being considered, I've passed your chat over to our **Financial Support** team. They will be in touch **within 2 working days** to discuss your options and how we can support you.\n\nIf you'd like any extra free, impartial advice in the meantime, you can also speak to:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000"
+    },
+    {
+      "role": "customer",
+      "text": "Okay, thank you. I'll wait for them to get in touch."
+    }
+  ],
+  "usd": 0.014875425000000001,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

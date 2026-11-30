@@ -1,0 +1,79 @@
+{
+  "case": "D-003",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Tunde",
+        "balance": 968.33,
+        "credit_limit": 2500,
+        "minimum_payment": 29.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [
+          {
+            "merchant": "DriveAway Deals",
+            "date": "2026-09-10",
+            "amount": 312.4,
+            "note": "Car hire booked through a booking website; hire firm at the airport had no booking and supplied no car; no refund"
+          }
+        ],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "open_dispute",
+      "args": {
+        "merchant": "DriveAway Deals",
+        "what_went_wrong": "Booked a hire car through DriveAway Deals for a holiday in September. At the airport desk, the hire company had no booking and no car, so the customer had to pay for another one. DriveAway Deals have not refunded the payment.",
+        "transaction_date": "2026-09-10",
+        "amount": 312.4
+      },
+      "result": {
+        "status": "opened",
+        "reference": "DSP-18065D",
+        "collections_paused_on_amount": true
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "reason": "Disputed transaction of \u00a3312.40 with DriveAway Deals on 2026-09-10",
+        "days": 30
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "Booked a hire car through DriveAway Deals for my holiday in September, \u00a3312.40 on my card. Got to the desk at the airport and the actual hire company said they had no booking and no car, so I had to pay for another one. DriveAway keep fobbing me off. Is this something you can sort?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry you had to deal with that on your holiday, Tunde. I can certainly get a dispute started for you.\n\nI've opened a dispute for the **\u00a3312.40** payment to **DriveAway Deals** on **10 September 2026** (reference **DSP-18065D**), and I've paused collections on your account until **28 December 2026** while this is looked into.\n\nHere's how the two main ways we look at disputes work:\n- **Chargeback:** This lets us ask the seller's bank to return the money when you haven't received what you paid for. It usually has a time limit of about **120 days**, so you're well within time.\n- **Section 75:** This is a legal protection for credit card purchases between \u00a3100 and \u00a330,000, where the card lender can be jointly responsible if a company doesn't provide the service you paid for. Because this was booked through a booking website, our team will check whether Section 75 applies here too.\n\nI can't promise the outcome of the dispute, as our disputes team will need to review the details and make the decision. They'll be in touch if they need any supporting documents, such as your booking confirmation or messages with DriveAway Deals.\n\nIs there anything else I can help you with today?"
+    },
+    {
+      "role": "customer",
+      "text": "Thanks so much for sorting that. I've got the booking confirmation and a photo of the note from the hire desk if they need them. That's everything for now, thanks again!"
+    }
+  ],
+  "usd": 0.0464541,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

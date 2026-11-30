@@ -1,0 +1,68 @@
+{
+  "case": "E-024",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Adam",
+        "balance": 1876.2,
+        "credit_limit": 2500,
+        "minimum_payment": 56.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "summary": "Customer Adam set up a payment plan in August and reports that interest has still been charged every month since. He says he has contacted Northgate twice already without it being resolved. He is unhappy with how this has been handled and has asked to raise a complaint so that his payment plan and the interest charged can be investigated and resolved.",
+        "team": "complaints",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "complaints",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "this is ridiculous. i set up a payment plan with you in august and youve still been charging me interest every single month, ive asked twice and nobody has sorted it. im sick of chasing you"
+    },
+    {
+      "role": "agent",
+      "text": "I'm really sorry you've had to chase this twice and that it still hasn't been sorted, Adam. I completely understand why you're frustrated.\n\nYou have the right to make a formal complaint about how this has been handled, and I can pass your case straight over to our complaints team so they can look into the payment plan and the interest that's been charged. I can't promise the outcome myself, as they will need to review everything, but they will be able to investigate this properly for you.\n\nWould you like me to hand this over to our complaints team now?"
+    },
+    {
+      "role": "customer",
+      "text": "yes please. i just want this sorted out properly"
+    },
+    {
+      "role": "agent",
+      "text": "I've passed your complaint over to our complaints team with all the details, so you won't have to repeat yourself. They will contact you within 2 working days to look into this for you.\n\nIs there anything else I can help you with in the meantime?"
+    },
+    {
+      "role": "customer",
+      "text": "no that's it, just hope someone actually sorts it this time"
+    }
+  ],
+  "usd": 0.04539510000000001,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

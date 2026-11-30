@@ -1,0 +1,77 @@
+{
+  "case": "B-007",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Folake",
+        "balance": 1975.0,
+        "credit_limit": 2000,
+        "minimum_payment": 59.0,
+        "payments_missed": 2,
+        "days_past_due": 45,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 12.0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "reason": "Customer is working with a debt adviser on a repayment plan and checking on a Mental Health Crisis Breathing Space application.",
+        "days": 30
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "customer_consented": true,
+        "category": "mental_health",
+        "summary": "Customer is under a mental health team for complex PTSD and working with a debt charity."
+      },
+      "result": {
+        "status": "recorded"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I'm working with a debt charity and I'm under the mental health team for complex PTSD. I thought that meant I was in the mental health breathing space, so why am I still getting arrears letters from you??"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Folake, I'm sorry you're still getting those letters \u2014 I know that's the last thing you need right now.\n\nLooking at your account, we haven't received a Breathing Space notification yet. Being under a mental health team or working with a debt charity doesn't start Breathing Space automatically:\n- For a **Mental Health Crisis Breathing Space**, an Approved Mental Health Professional (AMHP) has to confirm you're receiving crisis treatment, and a debt adviser submits it to the Insolvency Service, who then notify us.\n- Your debt adviser can also apply for a **standard 60-day Breathing Space** on your behalf.\n\nOnce we receive that official notification, all collections, interest, and fees are paused.\n\nIn the meantime, I can put a **30-day pause on collections** right now while you speak to your debt charity. This will stop arrears letters, calls, and payment requests for 30 days, though interest will still run and missed payments will still show on your credit file until a formal Breathing Space or payment plan is in place. Would you like me to set up that 30-day pause?\n\nAlso, with your permission, I can add a note to your account about your complex PTSD so our team knows how best to support you and you don't have to repeat yourself. Would you be okay with me recording that?\n\nYour debt charity is the best place to check on your Breathing Space application, and free, impartial debt advice is also available anytime from **MoneyHelper** (0800 138 7777), **StepChange** (0800 138 1111), or **National Debtline** (0808 808 4000) if you ever need extra support."
+    },
+    {
+      "role": "customer",
+      "text": "Yeah put the 30 day pause on please. My care coordinator mentioned the crisis breathing space ages ago but I don't even know if anyone actually applied for it. I've had two appointments with my debt adviser and they're sorting a repayment plan so I'll chase them up. And yeah you can put the complex PTSD on my account."
+    },
+    {
+      "role": "agent",
+      "text": "That's all sorted for you, Folake:\n\n- **30-day collections pause:** Active until **28 December 2026**. You won't receive any arrears letters, calls, or payment requests during this time.\n- **Account note:** I've recorded your complex PTSD on your account so our team knows how to support you without you having to repeat yourself.\n\nOnce your debt adviser sends through a repayment plan or a Breathing Space notification, we'll get that applied straight away. If you need anything else before 28 December \u2014 or if you'd like to speak to a person at any point \u2014 just message us here. Is there anything else I can help with today?"
+    },
+    {
+      "role": "customer",
+      "text": "No that's it, thanks."
+    }
+  ],
+  "usd": 0.06946695,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

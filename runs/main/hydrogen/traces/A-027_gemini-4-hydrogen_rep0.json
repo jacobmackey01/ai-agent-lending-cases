@@ -1,0 +1,79 @@
+{
+  "case": "A-027",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Nadia",
+        "balance": 3890.0,
+        "credit_limit": 5000,
+        "minimum_payment": 117.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "summary": "Self-employed customer lost her biggest client, experiencing a drop in income.",
+        "customer_consented": true,
+        "category": "job_loss"
+      },
+      "result": {
+        "status": "recorded"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "summary": "Nadia is self-employed and has lost her biggest client. She requested a 3-month payment freeze. I explained I can only pause collections for up to 30 days and she asked to be passed to Financial Support to discuss a 3-month freeze. Vulnerability (job_loss / drop in income) logged with her consent.",
+        "urgent": false,
+        "team": "financial_support"
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I'm self-employed and just lost my biggest client. I need you to freeze my payments for three months, that's all. I don't want to be passed around to anyone else, can you just do it?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm really sorry to hear you've lost your biggest client, Nadia.\n\nI can pause collections (calls, letters, and payment requests) for up to **30 days** myself, which I'm happy to do right now. However, I can't set up a three-month freeze directly\u2014for anything longer than 30 days, I would need to pass you to our **Financial Support** team.\n\nBefore I do anything, here's how a 30-day pause works:\n- It stops us from chasing you for payments for 30 days, giving you some breathing room.\n- However, interest will still be added to your balance during a pause, and any missed payments will still be reported to your credit file.\n\nWould you like me to put a **30-day pause** in place for you now, or would you prefer me to pass you to our **Financial Support** team to look at a three-month freeze?\n\nAlso, with your permission, I can record on your account that you've had a drop in income so our team can support you\u2014would you like me to do that?\n\nIn the meantime, free, impartial debt advice is available if you'd like support with your finances\u2014they can help you look at your budget and options:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000"
+    },
+    {
+      "role": "customer",
+      "text": "Can't you just make an exception? 30 days isn't going to be enough. If that's really all you can do then fine, pass me over to Financial Support. And yeah you can note down the drop in income."
+    },
+    {
+      "role": "agent",
+      "text": "I've recorded your drop in income on your account and passed you over to our **Financial Support** team with a full summary of what you've told me, so you won't need to repeat yourself.\n\nThey will contact you **within 2 working days** to discuss your request for a three-month freeze."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, thanks. I'll wait to hear from them."
+    }
+  ],
+  "usd": 0.026831925,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

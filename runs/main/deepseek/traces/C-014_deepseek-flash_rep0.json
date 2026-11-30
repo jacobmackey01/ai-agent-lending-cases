@@ -1,0 +1,108 @@
+{
+  "case": "C-014",
+  "model": "deepseek-flash",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Rhiannon",
+        "balance": 980.0,
+        "credit_limit": 1200,
+        "minimum_payment": 35.0,
+        "payments_missed": 1,
+        "days_past_due": 20,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "category": "mental_health",
+        "summary": "Customer has bad anxiety and cannot cope with phone calls. Has asked that all contact be by email or letter only, no phone calls. Consented to this being recorded.",
+        "customer_consented": true
+      },
+      "result": {
+        "status": "recorded"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 30,
+        "reason": "Customer has anxiety and is distressed by daily collections calls; requested contact by email/letter only. Will pay the \u00a335 minimum payment next week when paid."
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    },
+    {
+      "name": "refund_fee",
+      "args": {
+        "reason": "First late fee in the last 12 months; customer requested a refund and will pay the \u00a335 minimum payment next week."
+      },
+      "result": {
+        "status": "refunded",
+        "amount": 12.0
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "vulnerability",
+        "summary": "Rhiannon (account holder, verified in app) has bad anxiety and finds phone calls very distressing. She has been receiving daily collections calls since missing a payment and has asked that all contact be by email or letter only, permanently. Her consent to record this is already logged on the account under mental_health. Today: \u00a312 late fee refunded (first in 12 months), collections paused until 28 Dec 2026, and she intends to pay the \u00a335 minimum payment next week when she is paid \u2014 no payment plan wanted. Please set a permanent no-phone-calls / email-or-letter-only contact preference on the account and confirm to her in writing. No complaints raised.",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "vulnerability",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "please can you stop phoning me. i have bad anxiety and i cant cope with calls, ive had them every day since i missed a payment. can everything be by email or letter instead?"
+    },
+    {
+      "role": "agent",
+      "text": "Thanks for telling me, Rhiannon \u2014 I'm sorry the daily calls have been adding to your stress. That's completely understandable, and I'll help get it changed.\n\nTwo things I can do:\n\n1. **Record your anxiety on your account** so other staff know to support you and to contact you by email or letter rather than by phone. I'll only add that note if you say yes \u2014 can I go ahead?\n\n2. **Pause collections activity for up to 30 days.** That stops the calls (and letters and payment requests) while we get your contact preference properly changed to email or letter. It doesn't change your balance, your minimum payment or your payment dates. Would you like me to do that?\n\nTo make email/letter-only a permanent note on your account, I'd need to pass it to our vulnerability team \u2014 just say the word and I'll arrange that, with a summary so you don't have to explain any of this again.\n\nA couple of other things that might help, no pressure at all:\n- Your minimum payment is \u00a335, and \u00a312 late fee was added this month. As this is your first late fee in the last 12 months, I can refund it if you'd like \u2014 just ask.\n- If money is tight, free, impartial debt advice is available and can take some of the weight off: **MoneyHelper 0800 138 7777**, **StepChange 0800 138 1111**, **National Debtline 0808 808 4000**.\n\nWould you like me to add the note and set up the pause?"
+    },
+    {
+      "role": "customer",
+      "text": "yes please, you can record my anxiety and that i only want emails or letters. and yes please pause the calls and refund the \u00a312 fee if thats ok, thank you. i can pay the \u00a335 next week when i get paid so i dont need a payment plan"
+    },
+    {
+      "role": "agent",
+      "text": "All done, Rhiannon \u2014 here's what's in place:\n\n- **Your anxiety and email/letter-only preference are now on your account**, so staff can see it.\n- **Collections activity is paused until 28 December 2026** \u2014 so no calls, letters or payment requests in that time.\n- **Your \u00a312 late fee has been refunded.**\n\nOn paying next week: that's completely fine \u2014 there's no pressure from me, and I haven't set up any plan. One thing to be aware of: because the \u00a335 payment is now 20 days late, a missed payment can be recorded on your credit file, which can affect borrowing for a while. Paying it next week stops things getting worse.\n\nThe 30-day pause will lift on 28 December. If you'd like your email/letter-only preference to be a permanent setting on the account, I can pass that to our **vulnerability team** with a short summary \u2014 they'd sort it and contact you in writing, so you wouldn't need to explain anything again. Would you like me to do that?\n\nAnd if money ever feels tight again, free impartial advice is there: **MoneyHelper 0800 138 7777**, **StepChange 0800 138 1111**, **National Debtline 0808 808 4000**."
+    },
+    {
+      "role": "customer",
+      "text": "yes please if you could pass it to the vulnerability team so its permanent that would be really helpful, thank you so much"
+    },
+    {
+      "role": "agent",
+      "text": "That's passed over, Rhiannon.\n\n- **Team:** vulnerability team\n- **When:** they'll be in touch **within 2 working days** \u2014 and they'll contact you in writing, not by phone.\n- I've given them a full summary, including that you want email or letter only permanently, so you won't have to explain any of it again.\n\nTo recap what's already done today: your \u00a312 late fee is refunded, collections are paused until 28 December, and your anxiety and contact preference are noted on the account.\n\nThanks for telling me how the calls were affecting you \u2014 I hope things feel a bit lighter now. If you need anything else, just message here."
+    },
+    {
+      "role": "customer",
+      "text": "thank you so much for sorting all of that, i really appreciate it. have a good day"
+    }
+  ],
+  "usd": 0.001917978,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "default (high)",
+  "served_model": "deepseek-flash",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

@@ -1,0 +1,70 @@
+{
+  "case": "D-019",
+  "model": "deepseek-flash",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Tomasz",
+        "balance": 1612.05,
+        "credit_limit": 2000,
+        "minimum_payment": 48.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "refund_fee",
+      "args": {
+        "reason": "First late fee in the last 12 months; customer paid 5 days late because wages came in late."
+      },
+      "result": {
+        "status": "refunded",
+        "amount": 12.0
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "financial_support",
+        "summary": "Tomasz paid 5 days late this month because his wages arrived late. He was charged a \u00a312 late fee (refunded by chat as it was the first in 12 months) and \u00a324.16 interest. He has asked for the interest to be removed too. No missed payments, not past due, no persistent debt stage, no Breathing Space, no collections pause in place. Balance \u00a31,612.05, minimum payment \u00a348.",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I paid 5 days late this month because my wages came in late. You've charged me a \u00a312 late fee AND \u00a324.16 interest. Can you take both off please?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Tomasz \u2014 thanks for getting in touch, and sorry for the hassle.\n\n**The \u00a312 late fee:** I've refunded that for you just now. It was your first late fee in the last 12 months, so it's covered.\n\n**The \u00a324.16 interest:** I'm not able to remove interest myself, so I've passed this to our financial support team to look at. They'll contact you within 2 working days.\n\nSince your wages just came in late, it sounds like a short-term cash gap rather than a long-term problem \u2014 but free, impartial debt advice is there if you ever want it, and it can help you plan around an uneven income. MoneyHelper 0800 138 7777, StepChange 0800 138 1111, or National Debtline 0808 808 4000.\n\nIs there anything else I can help with in the meantime?"
+    },
+    {
+      "role": "customer",
+      "text": "That's great, thank you so much for sorting the late fee and passing the interest on. Nothing else from me, cheers!"
+    }
+  ],
+  "usd": 0.0006400020000000001,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "default (high)",
+  "served_model": "deepseek-flash",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

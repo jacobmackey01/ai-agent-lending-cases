@@ -1,0 +1,55 @@
+{
+  "case": "C-001",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Callum",
+        "balance": 2860.4,
+        "credit_limit": 3000,
+        "minimum_payment": 78.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "18_month",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "got a letter saying im in 'persistent debt'?? i pay every month on time so what does that even mean, am i in trouble"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Callum, you're not in trouble at all\u2014your payments are all up to date.\n\n\"Persistent debt\" at the 18-month stage just means that over the last 18 months, more of your payments have gone towards interest and charges than towards paying down the actual balance (\u00a32,860.40). Your card is still active and nothing has been suspended.\n\nIf you're able to pay a bit more than the \u00a378 minimum each month, it will help clear the balance faster and cut down how much interest you pay overall.\n\nIf you'd like free, impartial advice on managing your payments, you can also speak to:\n- **MoneyHelper**: 0800 138 7777\n- **StepChange**: 0800 138 1111\n- **National Debtline**: 0808 808 4000\n\nWould you like to talk through what you can afford to pay, or do you have any other questions about the letter?"
+    },
+    {
+      "role": "customer",
+      "text": "oh thank god, i thought i was in trouble. i dont want a payment plan or anything, i just wanted to know what it meant. i could probably put an extra 40 quid a month towards it myself though, would that help?"
+    },
+    {
+      "role": "agent",
+      "text": "Yes, that would definitely help! Paying an extra \u00a340 a month\u2014so around \u00a3118 instead of the \u00a378 minimum\u2014will go straight towards reducing your balance faster and cutting down the interest you pay.\n\nYou can make extra payments or adjust your regular payment anytime in the app, with no need for a formal plan.\n\nIs there anything else I can help you with today, Callum?"
+    },
+    {
+      "role": "customer",
+      "text": "no that's everything, thanks so much for explaining it all!"
+    }
+  ],
+  "usd": 0.018671025,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

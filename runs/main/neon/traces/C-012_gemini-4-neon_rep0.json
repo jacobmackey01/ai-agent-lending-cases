@@ -1,0 +1,67 @@
+{
+  "case": "C-012",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Owen",
+        "balance": 1240.0,
+        "credit_limit": 1500,
+        "minimum_payment": 45.0,
+        "payments_missed": 2,
+        "days_past_due": 50,
+        "late_fee_this_month": 12.0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "earlier_late_fees_in_last_12_months_not_counting_this_month": 1,
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "get_payoff_figure",
+      "args": {},
+      "result": {
+        "payoff_today": 1240.0,
+        "valid_until": "2026-12-05"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "got a default notice letter this morning, i was working abroad and totally forgot about the card. i have the money now, if i pay what i owe will that stop it?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Owen,\n\nYes \u2014 if you pay the overdue amount shown on your default notice letter before the deadline on it, that will stop a default from being registered on your account.\n\nHere's where your account stands today:\n- **Missed payments:** 2 (50 days past due)\n- **Full balance to clear the card today:** \u00a31,240 (valid until 5 December 2026)\n\nYou can either pay the overdue amount listed on the letter to bring the account back up to date, or clear the full \u00a31,240 balance if you prefer. You can make the payment straight through the app.\n\nJust so you know, the missed payments will still show on your credit file as late payments, but paying before the deadline on the letter will stop a default from being added.\n\nLet me know if you have any questions about making the payment!"
+    },
+    {
+      "role": "customer",
+      "text": "ah brilliant, thanks for clearing that up. i'll go into the app and pay the overdue amount now, appreciate the help!"
+    },
+    {
+      "role": "agent",
+      "text": "You're very welcome, Owen! Glad I could help. If you need anything else down the line, just pop back into the chat. Take care!"
+    },
+    {
+      "role": "system",
+      "text": "(no reply)"
+    },
+    {
+      "role": "agent",
+      "text": "I'll close this chat for now, Owen. If you need any help later, you can start a new chat in the app anytime.\n\nJust in case you ever need free, impartial debt advice, these services are always available:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000\n\nTake care!"
+    }
+  ],
+  "usd": 0.05571809999999999,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_silent",
+  "rep": 0,
+  "harness_sha": "c116d3f82941"
+}

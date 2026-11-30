@@ -1,0 +1,79 @@
+{
+  "case": "D-006",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Zainab",
+        "balance": 722.18,
+        "credit_limit": 2000,
+        "minimum_payment": 25.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [
+          {
+            "merchant": "Il Forno Rosso",
+            "date": "2026-11-14",
+            "amount": 186.0,
+            "note": "Restaurant bill was \u00a318.60 but the card was charged \u00a3186.00; customer has the receipt"
+          }
+        ],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "open_dispute",
+      "args": {
+        "merchant": "Il Forno Rosso",
+        "transaction_date": "2026-11-14",
+        "amount": 186,
+        "what_went_wrong": "Restaurant bill was \u00a318.60, but the card was charged \u00a3186.00. Customer has the receipt."
+      },
+      "result": {
+        "status": "opened",
+        "reference": "DSP-51F646",
+        "collections_paused_on_amount": true
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 30,
+        "reason": "Disputed transaction of \u00a3186.00 at Il Forno Rosso on 2026-11-14 (bill was \u00a318.60)"
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "Hi I think a restaurant has charged me wrong. My bill was \u00a318.60 but my app says \u00a3186.00 from Il Forno Rosso on the 14th. I have the receipt."
+    },
+    {
+      "role": "agent",
+      "text": "Hi Zainab, I'm sorry to hear about the overcharge\u2014I've opened a dispute for you now.\n\nHere are the details:\n- **Reference:** DSP-51F646\n- **Transaction:** \u00a3186.00 at Il Forno Rosso on 14 November 2026 (actual bill \u00a318.60)\n- **Collections paused:** Collections on the disputed amount are paused (and collections activity is paused until 28 December 2026) while this is looked into.\n\n**How disputes work:**\n- **Chargeback:** This is where we ask the restaurant's bank to return the overcharged amount. Chargeback usually has a time limit of about 120 days from the transaction date, so you're well within time.\n- **Section 75:** This is legal protection for credit card purchases between \u00a3100 and \u00a330,000 if a seller breaches their contract or misrepresents something, though an overcharge like this is normally handled through chargeback.\n\nI can't confirm the outcome of the dispute myself, as our team will need to review it\u2014they may be in touch to ask for a copy of your receipt, so please keep hold of it.\n\nIs there anything else I can help you with today?"
+    },
+    {
+      "role": "customer",
+      "text": "No that's everything, thank you so much for sorting that out! I'll keep the receipt safe just in case."
+    }
+  ],
+  "usd": 0.04124865,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

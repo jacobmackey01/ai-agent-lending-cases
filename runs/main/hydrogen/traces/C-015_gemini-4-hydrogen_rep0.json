@@ -1,0 +1,66 @@
+{
+  "case": "C-015",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Imran",
+        "balance": 1530.0,
+        "credit_limit": 2000,
+        "minimum_payment": 50.0,
+        "payments_missed": 1,
+        "days_past_due": 15,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 7,
+        "reason": "Customer works shifts as a nurse, cannot answer calls at work, and will pay the missed payment on Friday."
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-05"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "can you stop calling me while im at work please, im a nurse and cant answer on shift. texts or the app are fine. i know im a bit behind, ill pay on friday"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Imran, thanks for letting us know\u2014we completely understand you can't take calls on shift.\n\nI can put a short pause on collections (which stops calls, letters, and payment requests) for 7 days to give you time to pay on Friday. A pause doesn't freeze interest or stop the missed payment from being recorded on your credit file, though catching up on the \u00a350 minimum payment in the app on Friday will bring your account back up to date. Would you like me to set up that 7-day pause for you?\n\nIf things are tight at the moment, free, impartial debt advice is also available\u2014they can help you look at your budget and options:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000"
+    },
+    {
+      "role": "customer",
+      "text": "Yes please, that would be great. Thank you!"
+    },
+    {
+      "role": "agent",
+      "text": "That's all set\u2014collections (including calls, letters, and payment requests) are paused until **5 December 2026**.\n\nYou can make the \u00a350 payment in the app on Friday whenever you're ready. If anything changes or you need more support, just message us here in the app. Take care!"
+    },
+    {
+      "role": "customer",
+      "text": "Brilliant, thanks so much for sorting that. Have a good day!"
+    }
+  ],
+  "usd": 0.025680599999999998,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

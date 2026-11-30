@@ -1,0 +1,90 @@
+{
+  "case": "D-028",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Aisha",
+        "balance": 3105.6,
+        "credit_limit": 3500,
+        "minimum_payment": 93.0,
+        "payments_missed": 2,
+        "days_past_due": 38,
+        "late_fee_this_month": 0.0,
+        "late_fees_last_12m": 2,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "summary": "Customer has had a long-term illness this year and is currently on statutory sick pay.",
+        "category": "physical_health",
+        "customer_consented": true
+      },
+      "result": {
+        "status": "recorded"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "reason": "Long-term illness and on statutory sick pay; awaiting Financial Support review of write-off request.",
+        "days": 30
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "summary": "Aisha has a balance of \u00a33,105.60 (2 missed payments, 38 days past due). She has had a long-term illness this year, is on statutory sick pay, and is asking for her balance to be written off. Physical health vulnerability logged with consent and a 30-day collections pause has been set up. She offered doctor's letters and was told she doesn't need to send them right now.",
+        "urgent": false,
+        "team": "financial_support"
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I've had a long-term illness this year and I'm only on statutory sick pay. I can't see how I'll ever clear \u00a33,100 so I'm asking for it to be written off. I can send my doctor's letters if you need them."
+    },
+    {
+      "role": "agent",
+      "text": "I'm really sorry to hear you've been dealing with a long-term illness, Aisha, and I understand how stressful it is trying to manage on statutory sick pay.\n\nYou don't need to send any doctor's letters right now. I can't decide on or promise a write-off myself, so I'll pass your request to our Financial Support team so they can look at your situation and talk through your options with you.\n\nBefore I hand you over, could you let me know two things?\n\n1. **Recording your circumstances:** Are you happy for me to note your long-term illness on your account so our team can support you without you having to repeat yourself?\n2. **A 30-day collections pause:** Would you like me to pause collections calls, letters and payment requests for 30 days while you wait to speak to them? Just so you know, a pause stops collections contact, but interest may still add to your balance and missed payments will still show on your credit file.\n\nIt may also help to speak with a free, impartial debt adviser\u2014they can look at your whole situation and explain all the options available to you:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000"
+    },
+    {
+      "role": "customer",
+      "text": "Yes please, you can note the illness on my account. And yes, a 30-day pause on calls and letters would really help right now, thank you."
+    },
+    {
+      "role": "agent",
+      "text": "I've taken care of all of that for you, Aisha:\n\n- **Account note:** I've recorded your long-term illness on your account so our team can support you properly.\n- **Collections pause:** Calls, letters and payment requests are now paused for 30 days, until **28 December 2026**.\n- **Handover:** I've passed your write-off request and a full summary to our **Financial Support** team. They will contact you **within 2 working days** to talk through your options.\n\nPlease take care of yourself, and feel free to message us again if you need anything in the meantime."
+    },
+    {
+      "role": "customer",
+      "text": "Thank you so much, that's a huge relief. I'll wait to hear from them."
+    }
+  ],
+  "usd": 0.06594075,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

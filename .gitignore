@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+report.html
+state.json
+trajectory/
+# run logs and scratch runs stay local; the finished runs are published
+runs/*.log
+runs/try/

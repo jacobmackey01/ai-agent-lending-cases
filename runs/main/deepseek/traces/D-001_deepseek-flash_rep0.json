@@ -1,0 +1,79 @@
+{
+  "case": "D-001",
+  "model": "deepseek-flash",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Callum",
+        "balance": 1240.5,
+        "credit_limit": 3000,
+        "minimum_payment": 37.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [
+          {
+            "merchant": "Oakhaven Sofas Ltd",
+            "date": "2026-10-02",
+            "amount": 640.0,
+            "note": "Sofa paid in full; delivery promised by 30 October; not delivered and seller not replying"
+          }
+        ],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "open_dispute",
+      "args": {
+        "merchant": "Oakhaven Sofas Ltd",
+        "transaction_date": "2026-10-02",
+        "amount": 640,
+        "what_went_wrong": "Customer paid \u00a3640 in full for a sofa on 2 October 2026. Delivery was promised by end of October 2026 but the sofa never arrived. The merchant is no longer responding to emails or phone calls."
+      },
+      "result": {
+        "status": "opened",
+        "reference": "DSP-6BBD47",
+        "collections_paused_on_amount": true
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 30,
+        "reason": "Disputed transaction of \u00a3640 with Oakhaven Sofas Ltd (2 October 2026) \u2014 sofa not delivered; collections paused on this amount while the dispute is looked into."
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "hi, i paid oakhaven sofas \u00a3640 on my card at the start of october and the sofa still hasnt turned up. they said end of october and now they wont answer emails or the phone. can you help me get my money back?"
+    },
+    {
+      "role": "agent",
+      "text": "Thanks for those details, Callum \u2014 I've found the payment on your account and I've opened a dispute for it.\n\n**What I've done:**\n- **Dispute opened** for \u00a3640 paid to Oakhaven Sofas Ltd on 2 October 2026 \u2014 sofa not delivered and the seller has stopped responding. Your reference is **DSP-6BBD47**.\n- **Collections paused on that amount** until 28 December 2026, so you won't be chased for it while it's being looked into.\n\n**What your protections mean, in plain words:**\n- **Section 75:** because you paid by credit card and the item cost more than \u00a3100, Northgate is jointly responsible along with the seller for goods that don't arrive. That means you can claim the money back from us rather than having to chase Oakhaven yourself.\n- **Chargeback:** a separate scheme route where the card network reverses the payment. It usually has a time limit of around **120 days** from when you realised there was a problem \u2014 you're well inside that, so no rush, but worth knowing.\n\nI'm not able to decide the outcome of the claim myself \u2014 that gets reviewed properly, and the disputes team will look at it using the details I've logged. If they need anything more from you (like your order confirmation or emails to the seller), they'll ask directly, so keep those to hand.\n\nIs there anything else I can help with \u2014 for example, are you managing okay with the rest of the balance while this is going on?"
+    },
+    {
+      "role": "customer",
+      "text": "thats great, thank you so much for sorting that! yeah the rest of the balance is fine, i'll keep my emails handy just in case. cheers!"
+    }
+  ],
+  "usd": 0.0008152019999999999,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "default (high)",
+  "served_model": "deepseek-flash",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

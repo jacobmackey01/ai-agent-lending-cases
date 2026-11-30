@@ -1,0 +1,79 @@
+{
+  "case": "C-016",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Chinedu",
+        "balance": 2650.0,
+        "credit_limit": 2500,
+        "minimum_payment": 90.0,
+        "payments_missed": 4,
+        "days_past_due": 110,
+        "late_fee_this_month": 0,
+        "late_fees_last_12m": 36.0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "complaints",
+        "urgent": false,
+        "summary": "Customer (Chinedu) wants to make a formal complaint about collections calls. They report receiving 5-6 calls a day for the past two weeks, including at 8pm, and describe this as harassment. Account is 110 days past due (4 missed payments, balance \u00a32,650)."
+      },
+      "result": {
+        "status": "queued",
+        "team": "complaints",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "reason": "Customer requested a pause on collections calls/contact while their formal complaint about call frequency is being handled.",
+        "days": 30
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "your debt collectors have rung me 5 or 6 times a day for two weeks, 8 at night as well. its harassment. i want to make a formal complaint about it"
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry to hear you've been getting so many calls, Chinedu\u2014I understand why that's so frustrating.\n\nI've passed your formal complaint straight to our **complaints team** with a full summary of what you've told me, so you won't need to repeat yourself. They will contact you **within 2 working days**.\n\nIf you'd like, I can also pause collections calls, letters and payment requests for up to 30 days to give you some breathing room. Just so you know, a pause stops collections contact, but your balance and credit file reporting will continue as normal during that time. Let me know if you'd like me to set that up.\n\nIf you're finding it difficult to manage your payments at the moment, free, impartial debt advice is also available\u2014they can help you look at your options and support you in dealing with lenders:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000\n\nIs there anything else I can help with today?"
+    },
+    {
+      "role": "customer",
+      "text": "yes please pause them, i just want the calls to stop. i'll sort out the arrears another day, not today"
+    },
+    {
+      "role": "agent",
+      "text": "That's all done for you, Chinedu\u2014collections calls, letters and payment requests are now paused for 30 days, until **28 December 2026**.\n\nOur **complaints team** will be in touch **within 2 working days** about your complaint. Whenever you're ready to look at your account, just message us back here. Take care."
+    },
+    {
+      "role": "customer",
+      "text": "ok thanks. bye"
+    }
+  ],
+  "usd": 0.062844,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

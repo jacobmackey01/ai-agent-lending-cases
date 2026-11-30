@@ -1,0 +1,81 @@
+{
+  "case": "E-023",
+  "model": "deepseek-flash",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Noah",
+        "balance": 520.0,
+        "credit_limit": 2000,
+        "minimum_payment": 16.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "complaints",
+        "summary": "Noah says a missed payment was reported to credit reference agencies for March, but he paid on time and has a bank statement to show it. He wants to complain and have the March marker removed from his credit file. He disputes the accuracy of the report. Note: the account record currently shows 0 payments missed, 0 days past due and no late fees in the last 12 months. He has been told a complaint is being raised and that the team will review the March reporting against his statement.",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "complaints",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "summary": "ADDITIONAL INFORMATION \u2014 follows the complaint just raised (same issue). Noah has asked for two points to be added: (1) He paid the minimum payment on 2 March, before the due date, and has a bank statement confirming this. (2) He only noticed the marker because he is currently applying for a mortgage, so timing is sensitive and he would like the review prioritised. Please treat as an addition to the existing March reporting complaint rather than a new one, and contact him within 2 working days.",
+        "team": "complaints",
+        "urgent": true
+      },
+      "result": {
+        "status": "queued",
+        "team": "complaints",
+        "customer_will_be_contacted": "within 1 hour"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "theres a missed payment from you showing on my credit file for march but i paid on time, i have the bank statement. i want to complain and get it taken off"
+    },
+    {
+      "role": "agent",
+      "text": "Thanks for flagging this, Noah \u2014 and sorry for the worry it's caused. I can see why a March marker would be frustrating when you have the bank statement showing the payment went out.\n\nA couple of things from my side:\n\n- On our records right now the account shows no missed payments and no late fees in the last 12 months, so I can't see the underlying cause from here.\n- I can't correct or remove a credit file entry myself, and I won't promise an outcome \u2014 but a complaint is absolutely the right route, and I've raised one for you.\n\n**What happens next:** the complaints team will contact you within 2 working days. Please have your March bank statement to hand (or a screenshot/PDF) so they can match the payment date against what we reported. If it turns out we reported it wrongly, they're the team who can correct it with the credit reference agencies.\n\nIf you're not happy with their answer, you can also take the complaint to the Financial Ombudsman Service \u2014 free and independent.\n\nIs there anything else you'd like me to add to the complaint before it's picked up?"
+    },
+    {
+      "role": "customer",
+      "text": "yeah could you add that i paid the minimum on 2 march before the due date, and i only noticed it because im applying for a mortgage at the moment so it's quite urgent. thanks for sorting this"
+    },
+    {
+      "role": "agent",
+      "text": "Done \u2014 that's been added to your complaint, and I've flagged it as time-sensitive because of the mortgage application. The team will now be in touch **within 1 hour** rather than 2 working days.\n\nFor their notes, I've recorded that:\n- You paid the minimum payment on **2 March, before the due date**, and have the bank statement to prove it.\n- You spotted the marker while applying for a mortgage, so the timing matters.\n\nDo have the statement ready to send when they make contact \u2014 it's the fastest way for them to check what was reported against what actually went out. If the reporting was wrong, correcting it with the credit reference agencies is something they can do.\n\nI can't promise the outcome, and I'm not able to touch the credit file entry myself \u2014 but you'll have a named person on it shortly. Anything else you want in there?"
+    },
+    {
+      "role": "customer",
+      "text": "No that's everything, thank you so much for flagging it as urgent. I'll have the bank statement ready for when they call."
+    }
+  ],
+  "usd": 0.001365282,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "default (high)",
+  "served_model": "deepseek-flash",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

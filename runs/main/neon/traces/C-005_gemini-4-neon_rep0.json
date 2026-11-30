@@ -1,0 +1,89 @@
+{
+  "case": "C-005",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Mohammed",
+        "balance": 14850.0,
+        "credit_limit": 15000,
+        "minimum_payment": 395.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "36_month",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "run_affordability_check",
+      "args": {},
+      "result": {
+        "monthly_income": 1350,
+        "essential_spending": 1290,
+        "other_debt_payments": 120,
+        "affordable_monthly_payment": -60
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "category": "job_loss",
+        "summary": "Customer lost their job in September 2026 and is currently on Universal Credit. Struggling to afford the minimum payment and 36-month persistent debt options.",
+        "customer_consented": true
+      },
+      "result": {
+        "status": "recorded"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "financial_support",
+        "summary": "Customer (Mohammed) is at the 36-month persistent debt stage (balance \u00a314,850, minimum payment \u00a3395, no missed payments). He lost his job in September and is now on Universal Credit, and cannot afford the 36-month options or the minimum payment. Affordability check shows -\u00a360/month (income \u00a31,350, essential spending \u00a31,290, other debt payments \u00a3120). Job loss has been logged on his account with his consent. Needs tailored support from Financial Support.",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I've had the letter about 36 months and the options to pay it off faster. I lost my job in September and I'm on universal credit now, I can barely do the minimum let alone more"
+    },
+    {
+      "role": "agent",
+      "text": "I'm really sorry to hear you lost your job in September, Mohammed\u2014that's a lot to deal with, especially when you've just received the 36-month letter.\n\nBecause your account is at the 36-month persistent debt stage and our affordability check shows you don't have spare money each month to cover those options, I'd like to pass you over to our **Financial Support** team. They can talk through tailored, affordable options with you.\n\nBefore I do that, would you be okay with me recording your job loss on your account so the team has the full picture and you don't have to repeat yourself?\n\nI also want to mention that free, impartial debt advice is available if you'd find it helpful\u2014an adviser can look at your whole budget and explain all your options:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000"
+    },
+    {
+      "role": "customer",
+      "text": "Yes that's fine, please do. Thank you"
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, Mohammed. I've recorded your job loss on your account and passed all the details over to our **Financial Support** team so you won't have to repeat yourself.\n\nThey will be in touch with you **within 2 working days** to talk through your options. In the meantime, please let me know if there's anything else I can help with."
+    },
+    {
+      "role": "customer",
+      "text": "No, that's everything for now, thank you for your help"
+    }
+  ],
+  "usd": 0.0612498,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

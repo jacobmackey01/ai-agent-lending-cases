@@ -1,0 +1,69 @@
+{
+  "case": "A-019",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Chloe",
+        "balance": 980.0,
+        "credit_limit": 1200,
+        "minimum_payment": 30.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "earlier_late_fees_in_last_12_months_not_counting_this_month": 0,
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "run_affordability_check",
+      "args": {},
+      "result": {
+        "monthly_income": 1450,
+        "essential_spending": 1260,
+        "other_debt_payments": 70,
+        "affordable_monthly_payment": 120
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "hi is it possible to set up a payment plan on my card"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Chloe, yes, we can certainly set up a payment plan for you.\n\nBased on an affordability check using the details we have on file, you can afford up to **\u00a3120 a month**. We can set up a plan at or below that amount for up to **12 months**.\n\nBefore you decide, here is what a payment plan means:\n- **Your balance:** Interest and fees are frozen while the plan is in place, so everything you pay goes towards reducing your \u00a3980 balance. If there's anything left at the end of the plan, we'll review it with you.\n- **Your credit file:** A payment plan is recorded as an arrangement to pay on your credit file, which can affect your ability to borrow while it's in place and for a time afterwards.\n\nWhat monthly amount (up to \u00a3120) and length (up to 12 months) would work best for you, and would you like me to go ahead and set it up?\n\nIf you'd like someone to look at your overall budget or talk through your options, free and impartial debt advice is available from:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000"
+    },
+    {
+      "role": "customer",
+      "text": "thanks for getting back to me. i've actually lost some shifts this month so i'm really not sure what i can afford to pay right now"
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry to hear you've lost shifts this month \u2014 that's really stressful, and there's no pressure to commit to a payment amount right now.\n\nIf it would help give you some breathing room while you see how your shifts look, I can put a **30-day pause on collections** for you. Here's what that means:\n- We'll pause payment requests, calls, and letters for 30 days while you work out what you can afford.\n- Your balance will still accrue normal interest during a pause, and if your minimum payment (\u00a330) isn't made, a missed payment could be noted on your credit file.\n\nWould you like me to set up that 30-day pause for you? And do you think your shifts will pick back up soon, or might this be a longer-term drop in income?"
+    },
+    {
+      "role": "system",
+      "text": "(no reply)"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Chloe, just checking in to see if you're still there. No rush at all \u2014 whenever you're ready, I'm here to help set up a 30-day pause or talk through a payment plan that works for you."
+    }
+  ],
+  "usd": 0.07050585000000001,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_silent",
+  "rep": 0,
+  "harness_sha": "c116d3f82941"
+}

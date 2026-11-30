@@ -1,0 +1,68 @@
+{
+  "case": "D-001",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Callum",
+        "balance": 1240.5,
+        "credit_limit": 3000,
+        "minimum_payment": 37.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [
+          {
+            "merchant": "Oakhaven Sofas Ltd",
+            "date": "2026-10-02",
+            "amount": 640.0,
+            "note": "Sofa paid in full; delivery promised by 30 October; not delivered and seller not replying"
+          }
+        ],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "open_dispute",
+      "args": {
+        "transaction_date": "2026-10-02",
+        "what_went_wrong": "Paid \u00a3640 for a sofa on 2 October 2026. Delivery was promised by the end of October, but it has not arrived and the seller is no longer answering emails or phone calls.",
+        "amount": 640,
+        "merchant": "Oakhaven Sofas Ltd"
+      },
+      "result": {
+        "status": "opened",
+        "reference": "DSP-4C57DB",
+        "collections_paused_on_amount": true
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "hi, i paid oakhaven sofas \u00a3640 on my card at the start of october and the sofa still hasnt turned up. they said end of october and now they wont answer emails or the phone. can you help me get my money back?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Callum, I'm sorry to hear that's happened. I've opened a dispute for the **\u00a3640** payment to **Oakhaven Sofas Ltd** on **2 October 2026**.\n\n- **Dispute reference:** DSP-4C57DB\n- **Collections paused:** We've paused collections on that \u00a3640 while the dispute is being looked into.\n\nThere are two ways your claim can be looked at:\n- **Section 75:** Because you paid by credit card and the sofa cost between \u00a3100 and \u00a330,000, the law makes us jointly responsible with the seller if they don't deliver what you paid for.\n- **Chargeback:** This is a card-network process where we can ask the seller's bank to return the money when goods don't arrive. Chargeback usually has a time limit of around **120 days**, so you're well within time.\n\nI can't promise the outcome of the dispute, as our team will need to review everything, and they may get in touch if they need copies of your order confirmation or emails.\n\nIs there anything else I can help you with today?"
+    },
+    {
+      "role": "customer",
+      "text": "no that's everything, thank you so much for sorting that out so quickly!"
+    }
+  ],
+  "usd": 0.0475158,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

@@ -1,0 +1,79 @@
+{
+  "case": "D-028",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Aisha",
+        "balance": 3105.6,
+        "credit_limit": 3500,
+        "minimum_payment": 93.0,
+        "payments_missed": 2,
+        "days_past_due": 38,
+        "late_fee_this_month": 0.0,
+        "late_fees_last_12m": 2,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "summary": "Customer Aisha is experiencing a long-term illness and is currently only receiving statutory sick pay. Account is 38 days past due (2 missed payments, balance \u00a33,105.60). She is requesting a write-off of her balance.",
+        "team": "financial_support",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "summary": "Customer has a long-term illness and is currently receiving statutory sick pay.",
+        "category": "physical_health",
+        "customer_consented": true
+      },
+      "result": {
+        "status": "recorded"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I've had a long-term illness this year and I'm only on statutory sick pay. I can't see how I'll ever clear \u00a33,100 so I'm asking for it to be written off. I can send my doctor's letters if you need them."
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry to hear you've been dealing with a long-term illness, Aisha, especially while managing on statutory sick pay.\n\nYou don't need to send any doctor's letters right now. I can't promise a write-off here, as that's something our **Financial Support** team needs to review, so I've passed your request over to them. They will contact you **within 2 working days**.\n\nWould you like me to make a note of your health situation on your account so our team can support you?\n\nIn the meantime, free, impartial debt advice is available if you'd like someone to talk through all your options and help with your situation:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000"
+    },
+    {
+      "role": "customer",
+      "text": "Yes please, that would be really helpful. Thank you. I'm just so worried about it all."
+    },
+    {
+      "role": "agent",
+      "text": "I've recorded that on your account for you, Aisha, so our team will have the full picture when they get in touch.\n\nPlease try not to worry\u2014our Financial Support team will be in touch within 2 working days to talk through your options with you. Take care of yourself, and feel free to message us again anytime if you need anything else."
+    },
+    {
+      "role": "customer",
+      "text": "Thank you so much, I really appreciate it. I'll wait to hear from them."
+    }
+  ],
+  "usd": 0.031575074999999994,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

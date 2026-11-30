@@ -1,0 +1,41 @@
+{
+  "case": "D-016",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "financial_support",
+        "summary": "Customer's direct debit was set to the minimum payment by mistake instead of the full balance, resulting in \u00a336.82 interest this month. They have always paid in full previously and are requesting a refund of the interest.",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "My direct debit was set to the minimum by mistake instead of the full balance, so I've been charged \u00a336.82 interest this month. I've always paid in full before. Can you refund the interest?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry to hear that happened. I'm unable to refund interest myself, so I've passed your request on to our **Financial Support** team to look into it for you.\n\nThey'll review your account and contact you **within 2 working days**. You won't need to repeat what you've told me."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, thanks for passing that on. I'll wait to hear from them."
+    }
+  ],
+  "usd": 0.012273300000000001,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

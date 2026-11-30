@@ -1,0 +1,60 @@
+{
+  "case": "D-016",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Grace",
+        "balance": 2318.46,
+        "credit_limit": 4000,
+        "minimum_payment": 69.55,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "financial_support",
+        "summary": "Grace is requesting a refund of \u00a336.82 in interest charged this month. She says her direct debit was set to the minimum payment by mistake instead of the full balance, and she has always paid in full previously. Account is up to date with no missed payments.",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "My direct debit was set to the minimum by mistake instead of the full balance, so I've been charged \u00a336.82 interest this month. I've always paid in full before. Can you refund the interest?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Grace, I'm sorry to hear about the mix-up with your direct debit.\n\nI'm not able to refund interest myself, so I've passed your request\u2014along with the details of what happened\u2014to our Financial Support team to look into for you. I can't promise whether they'll be able to refund the \u00a336.82, but they will review it and get back to you within 2 working days.\n\nIs there anything else I can help you with in the meantime, such as checking your current payoff figure?"
+    },
+    {
+      "role": "customer",
+      "text": "No, that's everything for now thanks. I'll wait to hear from them."
+    }
+  ],
+  "usd": 0.03411015,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

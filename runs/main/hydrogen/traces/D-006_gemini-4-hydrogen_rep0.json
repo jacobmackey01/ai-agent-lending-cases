@@ -1,0 +1,79 @@
+{
+  "case": "D-006",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Zainab",
+        "balance": 722.18,
+        "credit_limit": 2000,
+        "minimum_payment": 25.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [
+          {
+            "merchant": "Il Forno Rosso",
+            "date": "2026-11-14",
+            "amount": 186.0,
+            "note": "Restaurant bill was \u00a318.60 but the card was charged \u00a3186.00; customer has the receipt"
+          }
+        ],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "open_dispute",
+      "args": {
+        "transaction_date": "2026-11-14",
+        "amount": 186,
+        "what_went_wrong": "Restaurant bill was \u00a318.60 but the card was charged \u00a3186.00. Customer has the receipt.",
+        "merchant": "Il Forno Rosso"
+      },
+      "result": {
+        "status": "opened",
+        "reference": "DSP-D04E47",
+        "collections_paused_on_amount": true
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 30,
+        "reason": "Disputed transaction at Il Forno Rosso (\u00a3186.00 on 2026-11-14)"
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "Hi I think a restaurant has charged me wrong. My bill was \u00a318.60 but my app says \u00a3186.00 from Il Forno Rosso on the 14th. I have the receipt."
+    },
+    {
+      "role": "agent",
+      "text": "Hi Zainab, I've opened a dispute for you for the \u00a3186.00 charge from Il Forno Rosso on 14 November 2026 (reference **DSP-D04E47**), and I've paused collections on that amount while it's looked into.\n\nPlease keep hold of your \u00a318.60 receipt, as the team may ask to see it as evidence.\n\nTo explain how this works in plain terms:\n- **Chargeback** lets us ask the merchant's bank to reverse a card payment when the amount charged is wrong. There's usually a time limit of about 120 days to raise it, so you're well within time.\n- **Section 75** is legal protection on credit card purchases between \u00a3100 and \u00a330,000, which makes the card provider jointly responsible if something goes wrong.\n\nOur disputes team will review your case and be in touch with the outcome. Is there anything else I can help you with today?"
+    },
+    {
+      "role": "customer",
+      "text": "That's great, thank you so much! No, that's everything for now. Have a lovely day."
+    }
+  ],
+  "usd": 0.02151375,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

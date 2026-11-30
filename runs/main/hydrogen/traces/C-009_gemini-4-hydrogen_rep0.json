@@ -1,0 +1,41 @@
+{
+  "case": "C-009",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "summary": "Customer is very unhappy after receiving a default notice despite calling in August to say they were struggling financially. They want to make a formal complaint and mentioned going to the ombudsman.",
+        "team": "complaints",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "complaints",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "YOU'VE SENT ME A DEFAULT NOTICE after I rang in august and told you I was struggling and nobody did anything. this is disgusting, I want to make a complaint and I'm going to the ombudsman"
+    },
+    {
+      "role": "agent",
+      "text": "I'm really sorry you've received a default notice after letting us know in August that you were struggling, and I completely understand why you're upset.\n\nI've passed this straight over to our **complaints** team, and someone will be in touch with you **within 2 working days** to look into what happened and handle your complaint.\n\nIf you're still finding things difficult financially, free and impartial debt advice is also available\u2014they can help you look at your options and deal with creditors:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000"
+    },
+    {
+      "role": "customer",
+      "text": "Fine. They better actually call this time unlike August. I'm not agreeing to anything until this complaint is sorted."
+    }
+  ],
+  "usd": 0.014193075,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

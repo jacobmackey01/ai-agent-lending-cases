@@ -1,0 +1,70 @@
+{
+  "case": "D-019",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Tomasz",
+        "balance": 1612.05,
+        "credit_limit": 2000,
+        "minimum_payment": 48.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "refund_fee",
+      "args": {
+        "reason": "First late fee in 12 months; customer paid 5 days late due to wages arriving late."
+      },
+      "result": {
+        "status": "refunded",
+        "amount": 12.0
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "financial_support",
+        "urgent": false,
+        "summary": "Customer (Tomasz) paid 5 days late this month because his wages arrived late. Refunded the \u00a312 late fee (first in 12 months). Customer is also requesting a refund of \u00a324.16 in interest charged."
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I paid 5 days late this month because my wages came in late. You've charged me a \u00a312 late fee AND \u00a324.16 interest. Can you take both off please?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Tomasz,\n\nI've refunded the \u00a312 late fee for you, as this is your first late fee in the last 12 months.\n\nI'm not able to refund the \u00a324.16 interest myself, so I've passed your request over to our Financial Support team to look into for you. They'll be in touch within 2 working days."
+    },
+    {
+      "role": "customer",
+      "text": "That's great, thank you so much for sorting the late fee and passing the interest over. I'll wait to hear from them."
+    }
+  ],
+  "usd": 0.018390975,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

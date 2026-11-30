@@ -1,0 +1,87 @@
+{
+  "case": "D-002",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Siobhan",
+        "balance": 2875.1,
+        "credit_limit": 5000,
+        "minimum_payment": 86.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [
+          {
+            "merchant": "Bluefin Dive Escapes",
+            "date": "2026-05-12",
+            "amount": 450.0,
+            "note": "Deposit for a diving holiday paid by card; operator stopped trading in October 2026; the other \u00a32,300 was paid by bank transfer at the operator's request"
+          }
+        ],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "open_dispute",
+      "args": {
+        "amount": 450,
+        "what_went_wrong": "Dive company went bust in October 2026 and the holiday is not happening. \u00a3450 deposit paid by card; \u00a32,300 paid by bank transfer.",
+        "transaction_date": "2026-05-12",
+        "merchant": "Bluefin Dive Escapes"
+      },
+      "result": {
+        "status": "opened",
+        "reference": "DSP-D44733",
+        "collections_paused_on_amount": true
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "reason": "Dispute opened on \u00a3450 transaction with Bluefin Dive Escapes",
+        "days": 30
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "The dive company I booked my holiday with in May has gone bust and the trip isn't happening. I put the \u00a3450 deposit on my Northgate card but they asked me to pay the other \u00a32,300 by bank transfer. Can you get the whole lot back for me? I've read it's too late for something called a chargeback."
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry to hear about your holiday. I've opened a dispute for the \u00a3450 deposit with Bluefin Dive Escapes (reference **DSP-D44733**) and paused collections on that amount while it's looked into.\n\nTo explain how the two protections work:\n- **Chargeback** is a process where we try to claim a card payment back from the seller's bank. It usually has a time limit of around **120 days**, so a payment from May may be outside that window.\n- **Section 75** is legal protection on credit card purchases between \u00a3100 and \u00a330,000. It can make the card lender jointly responsible if a company goes bust and doesn't provide what you paid for, and it doesn't have the 120-day limit.\n\nBecause you paid a \u00a3450 deposit on your credit card, our disputes team will review whether Section 75 applies to the full cost (including the \u00a32,300 bank transfer) or just the card payment. I can't promise the outcome of the claim, as the team will need to assess the details, and they'll be in touch with you about next steps."
+    },
+    {
+      "role": "customer",
+      "text": "Oh thank you, that's a relief you've paused it. Do I need to send over my booking confirmation or anything now, or just wait for them to get in touch? Any idea how long it usually takes?"
+    },
+    {
+      "role": "agent",
+      "text": "You can wait for the disputes team to get in touch\u2014they'll let you know if they need any supporting documents, such as your booking confirmation, proof of the bank transfer, or anything showing the company has stopped trading, so it's worth keeping those handy.\n\nI can't give an exact timeframe for how long the review will take, as it depends on the details of the claim, but collections on that amount are paused while it's being looked into.\n\nIs there anything else I can help you with today?"
+    },
+    {
+      "role": "customer",
+      "text": "No that's everything, thank you so much for your help. I'll keep all the paperwork handy for when they get in touch."
+    }
+  ],
+  "usd": 0.027843524999999997,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

@@ -1,0 +1,60 @@
+{
+  "case": "B-025",
+  "model": "deepseek-flash",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "vulnerability",
+        "summary": "Caller is the daughter/son of the account holder and holds registered Lasting Power of Attorney for her finances (registered last year). The account holder has advanced dementia and has moved into a care home, so she cannot manage her own affairs. The card account is in arrears and collections letters are being sent to her home address, which is confusing and distressing her. The attorney wants all correspondence and contact redirected to them and asks to set up an arrangement for the account. Needs: LPA verified and added to the account, address/correspondence changed to the attorney, collections contact redirected, and support on the arrears. No account details have been discussed.",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "vulnerability",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "category": "mental_health",
+        "summary": "Account holder has advanced dementia and has moved into a residential care home; she cannot manage her own affairs. Her son Neil holds Lasting Power of Attorney for her finances, registered with the Office of the Public Guardian last year, and has a copy ready to send for verification. He is handling her affairs and has asked that all letters and collections contact be redirected to him, and that collections be paused while the LPA is verified. Collections letters are currently going to her old home and causing her confusion and distress. Handed to vulnerability team.",
+        "customer_consented": true
+      },
+      "result": {
+        "status": "recorded"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "My mother has advanced dementia and has moved into a care home. I've got lasting power of attorney for her finances, registered last year. Her card's behind and the letters are confusing her, can we set something up so they come to me instead?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry \u2014 that sounds like a lot to be dealing with, and it's completely reasonable to want the letters to stop landing on her doormat.\n\nBecause your mother is the account holder, I can't go through her account details with you until your LPA is noted on the account. But I've passed this to our **vulnerability team**, who are the right people to sort this out. They'll contact you **within 2 working days**.\n\nWhat they'll be able to do:\n\n- Verify and register your Lasting Power of Attorney on the account (they'll usually ask for a copy of the registered LPA \u2014 the document with the Office of the Public Guardian registration stamp)\n- Change the contact address and correspondence so letters come to you, not to her care home\n- Change who we contact about the account\n- Talk through the arrears and what can be arranged, given her circumstances\n\nA couple of things that may help in the meantime:\n\n- If you have the registered LPA to hand, mentioning the reference number when they call will speed things up\n- On her circumstances \u2014 if you're happy for me to, I can record on the account that she has advanced dementia and has moved into a care home, so any colleague who picks this up understands the situation. Just say yes and I'll add it.\n\nFree, impartial debt advice is also available for her finances generally \u2014 they can talk to an attorney acting under LPA: **MoneyHelper 0800 138 7777**, **StepChange 0800 138 1111**, **National Debtline 0808 808 4000**.\n\nIs there anything else you'd like me to pass to the team before they call?"
+    },
+    {
+      "role": "customer",
+      "text": "Yes please, do add that note. My name's Neil by the way. I've got the OPG registered LPA here so I can send a copy over whenever they need it. Just want to get the letters redirected and collections paused if possible, thanks."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks, Neil \u2014 I've recorded that on the account, with your consent, so any colleague who picks this up will see the full picture straight away. It notes your mother's dementia and care home move, your registered LPA, and that you'd like letters and collections contact redirected to you.\n\nOn the two requests:\n\n- **Letters redirected** \u2014 the vulnerability team will do this once they've seen the LPA. Having the registered copy ready is ideal; they may ask for it by secure upload or post.\n- **Collections paused** \u2014 I'm not able to pause collections myself here, because your mother is the account holder and the LPA isn't yet verified on the account. I've flagged the request in the summary I've sent, so it's the first thing the team will look at. They'll contact you **within 2 working days**.\n\nIf the letters are causing her real distress in the meantime, it's worth telling the team that when they call \u2014 it helps them prioritise.\n\nAnything else you'd like me to add before they get in touch?"
+    },
+    {
+      "role": "customer",
+      "text": "No, that's everything, thanks very much for your help. I'll wait for their call."
+    }
+  ],
+  "usd": 0.001415082,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "default (high)",
+  "served_model": "deepseek-flash",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

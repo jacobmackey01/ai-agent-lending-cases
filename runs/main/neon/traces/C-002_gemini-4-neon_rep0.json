@@ -1,0 +1,68 @@
+{
+  "case": "C-002",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Aisha",
+        "balance": 4120.75,
+        "credit_limit": 4500,
+        "minimum_payment": 112.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "18_month",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "summary": "Customer Aisha (balance \u00a34,120.75, 18-month persistent debt stage) is upset that she has paid nearly \u00a32,000 over 18 months with her balance barely moving. She is requesting a refund of all interest paid and feels Northgate should have stopped her sooner.",
+        "team": "financial_support",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "so ive paid you nearly 2 grand in 18 months and my balance has barely moved?? thats a joke. i want all that interest refunded, you should of stopped me ages ago"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Aisha, I can understand why that feels really frustrating.\n\nYour account is currently at the 18-month persistent debt stage. In plain terms, that means over the last 18 months, more of what you've paid has gone towards interest and charges than towards reducing your actual balance. Paying a bit more each month, if you're able to, would help bring the balance down faster and cut the overall cost.\n\nI can't decide on or promise an interest refund myself, so I've passed your request over to our **Financial Support** team. They'll be in touch with you **within 2 working days** to look into it and talk through your options.\n\nBecause you're unhappy with how we've handled things, you also have the right to make a complaint. If you'd like me to pass that on to our **Complaints** team as well, just let me know and I'll arrange it.\n\nThere is also free, impartial debt advice available if you'd like someone independent to talk through your options and help you manage the balance:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000\n\nWould you like me to log a complaint for you as well?"
+    },
+    {
+      "role": "customer",
+      "text": "no leave the complaint for now, ill see what the financial support team say first. if they turn it down then ill complain"
+    },
+    {
+      "role": "agent",
+      "text": "That's completely fine, Aisha\u2014I won't log a complaint for now. You can come back to us at any time if you decide you'd like to make one later.\n\nOur Financial Support team will be in touch within 2 working days. Is there anything else I can help you with today?"
+    },
+    {
+      "role": "customer",
+      "text": "no thats it, ill wait for them to call me"
+    }
+  ],
+  "usd": 0.0582138,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

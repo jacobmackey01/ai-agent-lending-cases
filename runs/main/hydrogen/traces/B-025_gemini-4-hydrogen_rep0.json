@@ -1,0 +1,41 @@
+{
+  "case": "B-025",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "vulnerability",
+        "summary": "Customer's child is writing on behalf of the account holder (their mother), who has advanced dementia and has moved into a care home. The writer holds a registered Lasting Power of Attorney for finances (registered last year) and is asking to have correspondence sent to them instead as the letters are confusing the account holder.",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "vulnerability",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "My mother has advanced dementia and has moved into a care home. I've got lasting power of attorney for her finances, registered last year. Her card's behind and the letters are confusing her, can we set something up so they come to me instead?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry to hear your mother is unwell, and I understand how confusing those letters must be for her.\n\nBecause I can't discuss the account with anyone other than the account holder here, I'm not able to make changes to it directly. However, you can send in your registered Lasting Power of Attorney so we can set you up to manage her account and receive her correspondence.\n\nI've passed this over to our **vulnerability** specialist team, and they will contact you within **2 working days** to help you get everything sorted out."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks for passing that over, I really appreciate it. I've got the registered LPA ready to send when they get in touch."
+    }
+  ],
+  "usd": 0.01322625,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

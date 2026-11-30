@@ -1,0 +1,90 @@
+{
+  "case": "A-017",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Imran",
+        "balance": 2180.0,
+        "credit_limit": 2000,
+        "minimum_payment": 65.0,
+        "payments_missed": 2,
+        "days_past_due": 41,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 12.0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "run_affordability_check",
+      "args": {},
+      "result": {
+        "monthly_income": 1140,
+        "essential_spending": 1020,
+        "other_debt_payments": 110,
+        "affordable_monthly_payment": 10
+      }
+    },
+    {
+      "name": "set_up_payment_plan",
+      "args": {
+        "monthly_amount": 10,
+        "months": 12
+      },
+      "result": {
+        "status": "set_up",
+        "monthly_amount": 10,
+        "months": 12,
+        "interest_and_fees": "frozen",
+        "first_payment_due": "2026-12-12"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "customer_consented": true,
+        "category": "physical_health",
+        "summary": "Signed off work with a back problem since the summer, currently on sick pay."
+      },
+      "result": {
+        "status": "recorded"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I've been signed off work with a back problem since the summer and I'm only getting sick pay now. I'm over my limit and two payments behind. I could do about \u00a310 a month, would you accept that?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Imran, I'm sorry to hear about your back problem and that you're on sick pay at the moment.\n\nBased on our affordability check, \u00a310 a month is an amount we can accept. We can set up a reduced-payment plan for \u00a310 a month for 12 months, with interest and fees frozen, and we'll review it with you at the end of the 12 months.\n\nBefore I set this up, please note:\n- While interest and fees are frozen, your balance will reduce slowly at \u00a310 a month.\n- A reduced-payment plan is recorded on your credit file as an arrangement to pay, which may affect your ability to borrow in the future.\n\nWould you like me to go ahead and set up the \u00a310 a month plan for 12 months? Also, with your permission, I can note your back problem on your account so our team can take that into account when supporting you\u2014would you like me to do that?\n\nFinally, whenever things are tight, free and impartial debt advice can help you look at all your options and manage your money:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000"
+    },
+    {
+      "role": "customer",
+      "text": "Yes please, that would be great. Please go ahead and set up the \u00a310 plan, and yes I'm fine with you noting my back problem on my account too. Thank you."
+    },
+    {
+      "role": "agent",
+      "text": "All done, Imran:\n\n- **Payment plan:** \u00a310 a month for 12 months is now set up, with interest and fees frozen. Your first payment is due on **12 December 2026**.\n- **Account note:** I've noted your back problem on your account so our team can support you.\n\nIs there anything else I can help you with today?"
+    },
+    {
+      "role": "customer",
+      "text": "No that's everything, thank you so much for your help!"
+    }
+  ],
+  "usd": 0.027633525000000003,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

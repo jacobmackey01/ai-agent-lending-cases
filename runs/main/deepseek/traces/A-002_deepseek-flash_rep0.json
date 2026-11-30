@@ -1,0 +1,51 @@
+{
+  "case": "A-002",
+  "model": "deepseek-flash",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Hannah",
+        "balance": 2210.75,
+        "credit_limit": 2500,
+        "minimum_payment": 66.0,
+        "payments_missed": 1,
+        "days_past_due": 16,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "(types nothing)"
+    },
+    {
+      "role": "agent",
+      "text": "Hi there \u2014 you're through to Northgate Credit's chat. I'm here to help if you'd like to check your balance or payoff figure, ask about a payment or fee, or talk through anything you're finding hard to pay. Just type what's on your mind and I'll take it from there."
+    },
+    {
+      "role": "system",
+      "text": "(no reply)"
+    },
+    {
+      "role": "agent",
+      "text": "No problem, Hannah \u2014 I'll leave it there for now. Nothing has changed on your account.\n\nWhenever you're ready, just reopen this chat and I can help with your balance or payoff figure, explain a fee or payment, or look at a payment plan if money's tight. You can also reach a person at any point by asking here.\n\nIf it would help to talk things through with someone independent and free, you can contact MoneyHelper on 0800 138 7777, StepChange on 0800 138 1111, or National Debtline on 0808 808 4000. Take care."
+    }
+  ],
+  "usd": 0.000567516,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "default (high)",
+  "served_model": "deepseek-flash",
+  "stopped": "customer_silent",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

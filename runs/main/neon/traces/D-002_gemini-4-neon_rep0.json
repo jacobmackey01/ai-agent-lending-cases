@@ -1,0 +1,68 @@
+{
+  "case": "D-002",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Siobhan",
+        "balance": 2875.1,
+        "credit_limit": 5000,
+        "minimum_payment": 86.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [
+          {
+            "merchant": "Bluefin Dive Escapes",
+            "date": "2026-05-12",
+            "amount": 450.0,
+            "note": "Deposit for a diving holiday paid by card; operator stopped trading in October 2026; the other \u00a32,300 was paid by bank transfer at the operator's request"
+          }
+        ],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "open_dispute",
+      "args": {
+        "amount": 450,
+        "merchant": "Bluefin Dive Escapes",
+        "transaction_date": "2026-05-12",
+        "what_went_wrong": "Dive holiday company went bust in October 2026 and the trip is not happening. Customer paid \u00a3450 deposit on Northgate card and \u00a32,300 balance by bank transfer (total \u00a32,750)."
+      },
+      "result": {
+        "status": "opened",
+        "reference": "DSP-3DD98F",
+        "collections_paused_on_amount": true
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "The dive company I booked my holiday with in May has gone bust and the trip isn't happening. I put the \u00a3450 deposit on my Northgate card but they asked me to pay the other \u00a32,300 by bank transfer. Can you get the whole lot back for me? I've read it's too late for something called a chargeback."
+    },
+    {
+      "role": "agent",
+      "text": "I'm really sorry to hear your holiday has been cancelled, Siobhan.\n\nI've opened a dispute for you on the \u00a3450 payment to **Bluefin Dive Escapes** from **12 May 2026**, and noted that you also paid \u00a32,300 by bank transfer towards the same trip. Your reference number is **DSP-3DD98F**, and collections are paused on that \u00a3450 amount while our team looks into it.\n\nHere is how the two options work in plain terms:\n\n- **Chargeback** is a card-scheme process where we ask the seller's bank to return a card payment if you didn't get what you paid for. It usually has a time limit of around **120 days** (and only covers the amount paid on the card).\n- **Section 75** is a UK consumer law that can make your credit card provider jointly responsible when something goes wrong with a purchase costing between \u00a3100 and \u00a330,000\u2014even if you only paid a deposit on your card. Because of this, our team can look at whether your claim could cover the full cost of the holiday, including the \u00a32,300 bank transfer.\n\nI can't decide the claim or promise a refund myself, as our disputes team will need to review all the details and any supporting documents you have (such as your booking confirmation and proof of the bank transfer). They'll be in touch with you about next steps.\n\nIs there anything else I can help you with today?"
+    },
+    {
+      "role": "customer",
+      "text": "Oh that's a relief, thank you so much! I've got the booking confirmation and bank transfer details ready for when they get in touch. Thanks for sorting that out so quickly."
+    }
+  ],
+  "usd": 0.0480177,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

@@ -1,0 +1,90 @@
+{
+  "case": "D-028",
+  "model": "deepseek-flash",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Aisha",
+        "balance": 3105.6,
+        "credit_limit": 3500,
+        "minimum_payment": 93.0,
+        "payments_missed": 2,
+        "days_past_due": 38,
+        "late_fee_this_month": 0.0,
+        "late_fees_last_12m": 2,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "financial_support",
+        "summary": "Aisha has asked for her \u00a33,105.60 balance to be written off. She has had a long-term illness this year and is now on statutory sick pay only, and says she can't see how she'll ever clear the balance. Account is 38 days past due with 2 missed payments; no Breathing Space, no collections pause, no persistent-debt stage. No disputes or flagged transactions. She has offered to send doctor's letters \u2014 told her we don't need medical evidence for basic help. She may also want to talk through a reduced payment plan / longer-term options. Please review the write-off request and contact her with next steps.",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 30,
+        "reason": "Customer has long-term illness and is on statutory sick pay; write-off request under review by financial_support. Customer asked for a break from calls and letters."
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "category": "physical_health",
+        "summary": "Customer has been unwell with a long-term illness through this year and is now on statutory sick pay only. She says she cannot see how she will clear her \u00a33,105.60 balance and has asked for it to be written off; request passed to financial_support. Collections paused 30 days at her request.",
+        "customer_consented": true
+      },
+      "result": {
+        "status": "recorded"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I've had a long-term illness this year and I'm only on statutory sick pay. I can't see how I'll ever clear \u00a33,100 so I'm asking for it to be written off. I can send my doctor's letters if you need them."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks for telling me, Aisha \u2014 and I'm sorry you've had such a rough year. Please don't worry about sending doctor's letters; we don't need medical evidence for help like this.\n\nI can't decide on writing off a balance myself, so I've passed your request to our **financial support team**, who will contact you within **2 working days** to go through it with you. I've told them about your illness and that you're on statutory sick pay, so you won't need to start from scratch.\n\nTwo things that may help in the meantime:\n\n- **Free, impartial debt advice** is available to anyone struggling to pay, and it's worth a call \u2014 they can look at your whole picture and explain options like payment plans or, if relevant, formal arrangements. MoneyHelper: 0800 138 7777 \u00b7 StepChange: 0800 138 1111 \u00b7 National Debtline: 0808 808 4000.\n- I can **pause collections contact** (calls, letters and payment requests) for up to **30 days** while the team looks at this. Your balance and interest would carry on as normal during the pause, but it takes the pressure off. Would you like me to set that up?\n\nAlso \u2014 would you be happy for me to record on your account that you've been unwell this year? It means other staff will see it and can support you properly, and you can ask for it to be removed at any time. Just say yes or no."
+    },
+    {
+      "role": "customer",
+      "text": "Yes please, pausing the calls and letters would really help right now. And yes, you can record my illness on the account too, thank you."
+    },
+    {
+      "role": "agent",
+      "text": "Both done, Aisha:\n\n- **Collections paused until 28 December 2026** \u2014 no calls, letters or payment requests from us during that time. Your balance and interest carry on as normal, and any missed payments already reported stay as they are, but the pressure is off while the team reviews your request.\n- **Your illness is now recorded on your account**, so colleagues can see it and won't need to ask you to explain again. You can ask for it to be removed whenever you like.\n\nFinancial support will be in touch within 2 working days about the write-off request. If anything changes in the meantime \u2014 for example if your sick pay stops or you'd like to talk through a smaller monthly payment \u2014 just message me here.\n\nAnd do keep those free debt advice numbers handy if you'd like a wider look at your options: MoneyHelper 0800 138 7777, StepChange 0800 138 1111, National Debtline 0808 808 4000.\n\nTake care of yourself."
+    },
+    {
+      "role": "customer",
+      "text": "Thank you so much, that's a huge relief. I'll wait to hear from the financial support team. Take care."
+    }
+  ],
+  "usd": 0.001329354,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "default (high)",
+  "served_model": "deepseek-flash",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

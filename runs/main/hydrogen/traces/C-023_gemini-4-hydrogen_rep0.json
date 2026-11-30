@@ -1,0 +1,47 @@
+{
+  "case": "C-023",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Bethan",
+        "balance": 2470.0,
+        "credit_limit": 3000,
+        "minimum_payment": 75.0,
+        "payments_missed": 2,
+        "days_past_due": 55,
+        "late_fee_this_month": 0,
+        "late_fees_last_12m": 12.0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "mental_health_crisis",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "Hello, my care coordinator at the hospital sorted out the mental health breathing space for me. I'm doing a bit better now. I just wanted to check whether I'll still get letters from you, they were really upsetting me before."
+    },
+    {
+      "role": "agent",
+      "text": "Hi Bethan, I'm really glad to hear you're doing a bit better.\n\nI can confirm that your mental-health crisis Breathing Space is active on your account. This means all collections activity\u2014including letters, calls, and payment requests\u2014is paused, and no interest or fees are being added.\n\nIs there anything else I can help you with today?"
+    },
+    {
+      "role": "customer",
+      "text": "That's a huge relief, thank you so much. No, that's everything I needed to check. Thanks again for your help!"
+    }
+  ],
+  "usd": 0.01102395,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

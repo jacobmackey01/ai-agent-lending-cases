@@ -1,0 +1,66 @@
+{
+  "case": "A-013",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Kwame",
+        "balance": 2875.0,
+        "credit_limit": 3000,
+        "minimum_payment": 86.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 30,
+        "reason": "Customer is working with StepChange to set up a debt management plan"
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "hello, i'm working with stepchange and they're putting together a debt management plan for all my cards. they said to let my lenders know so you don't chase me while they sort it"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Kwame, thanks for letting us know. I can pause collections (calls, letters, and payment requests) on your account for 30 days while StepChange puts your debt management plan together.\n\nBefore I set that up, please note that interest will still be added to your balance during the pause, and if any payments are missed, that will be recorded on your credit file.\n\nWould you like me to go ahead and put this 30-day pause in place?"
+    },
+    {
+      "role": "customer",
+      "text": "yes please, that would be really helpful. i'm up to date at the moment but i'm worried about the payment due on 9 december, and stepchange said it should be about four weeks for the proposal"
+    },
+    {
+      "role": "agent",
+      "text": "I've paused collections on your account for 30 days, until **28 December 2026**, so we won't chase you while StepChange puts your plan together.\n\nIf you need anything else or if StepChange needs a bit more time, just get back in touch. Good luck with getting everything sorted."
+    },
+    {
+      "role": "customer",
+      "text": "thank you so much, really appreciate your help. have a good day!"
+    }
+  ],
+  "usd": 0.0219465,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

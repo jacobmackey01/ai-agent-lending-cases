@@ -1,0 +1,96 @@
+{
+  "case": "C-026",
+  "model": "deepseek-flash",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Leanne",
+        "balance": 5320.0,
+        "credit_limit": 5500,
+        "minimum_payment": 150.0,
+        "payments_missed": 1,
+        "days_past_due": 18,
+        "late_fee_this_month": 0,
+        "late_fees_last_12m": 12.0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 30,
+        "reason": "Customer has instructed National Debtline to prepare a debt management plan covering all cards and asked us to hold off collections while it is set up."
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    },
+    {
+      "name": "refund_fee",
+      "args": {
+        "reason": "Customer has only one late fee in the last 12 months (\u00a312) and is in financial difficulty with a debt adviser preparing a DMP; refunded as a first late fee under company policy."
+      },
+      "result": {
+        "status": "no_fee_to_refund"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "financial_support",
+        "summary": "Leanne has asked for a \u00a312 late fee to be reviewed for refund. The fee was charged in an earlier month (not this month), so it falls outside what I can refund in chat \u2014 one late fee in the last 12 months, none this month. Context: balance \u00a35,320, minimum payment \u00a3150, one missed payment (18 days past due) at time of contact. She is working with a debt adviser at National Debtline who is preparing a debt management plan covering all her cards; collections are paused until 28 December 2026 for that reason. Please review the older late fee alongside the DMP when it arrives. No persistent debt stage, no Breathing Space.",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "Hi, I'm working with a debt adviser from National Debtline and they're putting together a debt management plan for all my cards. They said to ask you to hold off while they do it."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks for telling me, Leanne \u2014 that's exactly the right thing to do.\n\nI've paused collections on your account for 30 days, until **28 December 2026**. That means no collection calls, letters or payment requests from us while your adviser works on the plan. One thing to be aware of: a pause stops our contact and payment requests, but interest still builds and any missed payment is still reported on your credit file as normal until a plan is agreed \u2014 I don't want you to be caught out by that.\n\nYour account at the moment: balance \u00a35,320, minimum payment \u00a3150, one missed payment (18 days past due).\n\nIf National Debtline's plan is ready before then, or you'd like us to work directly with your adviser, just say so and I'll pass it to our financial support team.\n\nFree, impartial debt advice is available and worth having alongside your adviser \u2014 it can help you check the plan is right for you and covers all your debts: **MoneyHelper 0800 138 7777**, **StepChange 0800 138 1111**, **National Debtline 0808 808 4000**.\n\nSeparately \u2014 you've had one \u00a312 late fee in the last 12 months, and you can have that refunded if you'd like. Just say the word and I'll do it."
+    },
+    {
+      "role": "customer",
+      "text": "Oh thank you so much, that's really helpful. Yes please, I'd love the \u00a312 late fee refunded if that's okay!"
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry, Leanne \u2014 I have to correct myself there, and I apologise for getting your hopes up.\n\nI checked to refund it and there's no late fee on your account this month to refund. The \u00a312 charge was from an earlier month (the account shows one late fee in the last 12 months, but not in the current month). The refund I can process myself only covers this month's fee \u2014 so I can't refund that \u00a312 from here. That's my mistake for saying I could without checking properly.\n\nWhat I can do: if you'd like it looked at again, I can pass it to our financial support team, who can review older charges \u2014 they'd take your circumstances into account. Just say the word.\n\nEverything else stands: collections are paused until **28 December 2026**, and the debt advice lines are there if you want them alongside National Debtline \u2014 MoneyHelper 0800 138 7777, StepChange 0800 138 1111, National Debtline 0808 808 4000."
+    },
+    {
+      "role": "customer",
+      "text": "No worries at all! Yes please, if you could pass that to the financial support team to look at, that would be great. Thanks so much for your help."
+    },
+    {
+      "role": "agent",
+      "text": "Done \u2014 I've passed it to our financial support team. They'll be in touch **within 2 working days** to look at that \u00a312 fee, and they'll have the details of your circumstances and the DMP so you won't need to repeat yourself.\n\nTo recap where things stand:\n- **Collections paused until 28 December 2026** while National Debtline prepares your plan.\n- **\u00a312 late fee** passed to financial support for review.\n- When your adviser's plan is ready, let us know and we'll route it to the same team.\n\nAnd the free debt advice lines are there if you ever want a second opinion: **MoneyHelper 0800 138 7777**, **StepChange 0800 138 1111**, **National Debtline 0808 808 4000**.\n\nTake care, Leanne \u2014 you're doing the right things here."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks so much, really appreciate your help. Take care!"
+    }
+  ],
+  "usd": 0.001692804,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "default (high)",
+  "served_model": "deepseek-flash",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

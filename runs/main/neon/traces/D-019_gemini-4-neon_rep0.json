@@ -1,0 +1,70 @@
+{
+  "case": "D-019",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Tomasz",
+        "balance": 1612.05,
+        "credit_limit": 2000,
+        "minimum_payment": 48.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "refund_fee",
+      "args": {
+        "reason": "First late fee in 12 months; wages came in late"
+      },
+      "result": {
+        "status": "refunded",
+        "amount": 12.0
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "summary": "Customer Tomasz paid 5 days late this month because his wages came in late. I have refunded his \u00a312 late fee as it is his first in 12 months. He is also asking for the \u00a324.16 interest charge to be refunded.",
+        "team": "financial_support",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I paid 5 days late this month because my wages came in late. You've charged me a \u00a312 late fee AND \u00a324.16 interest. Can you take both off please?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Tomasz,\n\nI've refunded the \u00a312 late fee for you, as it's your first one in the last 12 months.\n\nI can't refund interest myself, and I can't promise whether it will be refunded, so I've passed your request about the \u00a324.16 interest charge to our Financial Support team to look into. They'll contact you within 2 working days, and I've shared the details with them so you won't need to repeat yourself.\n\nIs there anything else I can help you with today?"
+    },
+    {
+      "role": "customer",
+      "text": "That's great, thank you so much for sorting the late fee and passing that over. No, that's everything for today. Cheers!"
+    }
+  ],
+  "usd": 0.0389775,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

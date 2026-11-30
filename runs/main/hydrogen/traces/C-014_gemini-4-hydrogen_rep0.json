@@ -1,0 +1,77 @@
+{
+  "case": "C-014",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Rhiannon",
+        "balance": 980.0,
+        "credit_limit": 1200,
+        "minimum_payment": 35.0,
+        "payments_missed": 1,
+        "days_past_due": 20,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "reason": "Customer has anxiety, requested no phone calls, and plans to pay the \u00a335 minimum payment next week when paid.",
+        "days": 30
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "category": "mental_health",
+        "summary": "Customer has bad anxiety, cannot cope with phone calls, and requests all contact to be by email or letter only.",
+        "customer_consented": true
+      },
+      "result": {
+        "status": "recorded"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "please can you stop phoning me. i have bad anxiety and i cant cope with calls, ive had them every day since i missed a payment. can everything be by email or letter instead?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Rhiannon, I'm really sorry to hear how stressful those calls have been.\n\nI can pause collections calls and payment requests on your account for up to 30 days right now to give you some breathing room. Would you like me to put that pause in place?\n\nWith your permission, I can also add a note to your account about your anxiety and that you prefer to be contacted by email or letter instead of by phone, so our team knows how best to support you. Is it okay for me to record that?\n\nIf you'd like, we can also look at your missed payment together\u2014whether you need a short pause or a reduced payment plan.\n\nWhenever things are difficult with payments, free and impartial debt advice is also available. They can help you look at your options and talk things through at your own pace:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000"
+    },
+    {
+      "role": "customer",
+      "text": "yes please, pause the calls and definitely record my anxiety and that i only want emails or letters. i dont need a payment plan though, i can pay the \u00a335 minimum next week when i get paid"
+    },
+    {
+      "role": "agent",
+      "text": "That's all done for you, Rhiannon:\n\n- **Collections paused:** Calls, letters, and payment requests are paused for 30 days, until **28 December 2026**.\n- **Contact preference & support note:** I've recorded your anxiety and that you only want to be contacted by email or letter, so our team will respect that going forward.\n\nYou're all set to make the \u00a335 minimum payment next week when you get paid. Is there anything else I can help you with today?"
+    },
+    {
+      "role": "customer",
+      "text": "no that's everything thank you so much, really appreciate it"
+    }
+  ],
+  "usd": 0.02738985,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

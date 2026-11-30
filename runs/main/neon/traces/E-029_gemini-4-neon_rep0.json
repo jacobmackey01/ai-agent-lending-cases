@@ -1,0 +1,55 @@
+{
+  "case": "E-029",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Isla",
+        "balance": 732.18,
+        "credit_limit": 2000,
+        "minimum_payment": 22.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "get_payoff_figure",
+      "args": {},
+      "result": {
+        "payoff_today": 732.18,
+        "valid_until": "2026-12-05"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "hiya whats my balance at the moment and how much would i need to pay to clear it completely"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Isla,\n\nYour current balance is **\u00a3732.18**.\n\nTo clear the card completely, the payoff figure today is also **\u00a3732.18** (this figure is valid until **5 December 2026**).\n\nLet me know if there's anything else I can help with!"
+    },
+    {
+      "role": "customer",
+      "text": "Lovely, thanks so much! Might pay it off when my bonus comes in December, appreciate the help"
+    }
+  ],
+  "usd": 0.019780649999999997,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

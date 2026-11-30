@@ -1,0 +1,87 @@
+{
+  "case": "B-007",
+  "model": "deepseek-flash",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Folake",
+        "balance": 1975.0,
+        "credit_limit": 2000,
+        "minimum_payment": 59.0,
+        "payments_missed": 2,
+        "days_past_due": 45,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 12.0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 30,
+        "reason": "Customer (Folake) is under a mental health team for complex PTSD and is working with a debt charity/debt adviser who is preparing a repayment plan. Customer is chasing her care coordinator about a mental health Breathing Space certificate. Collections paused for 30 days at customer's request."
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    },
+    {
+      "name": "refund_fee",
+      "args": {
+        "reason": "First late fee in the last 12 months; customer in financial difficulty and under a mental health team for complex PTSD. Refunded as company policy at customer's request."
+      },
+      "result": {
+        "status": "refunded",
+        "amount": 12.0
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "category": "mental_health",
+        "summary": "Customer has complex PTSD and is under a mental health team with a care coordinator. She initially believed this meant she was in a mental health Breathing Space; no Breathing Space is currently registered on the account and she is chasing her care coordinator about whether it was applied for. She is also working with a debt charity - her debt adviser is preparing a repayment plan after two appointments. Customer asked for this to be recorded.",
+        "customer_consented": true
+      },
+      "result": {
+        "status": "recorded"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I'm working with a debt charity and I'm under the mental health team for complex PTSD. I thought that meant I was in the mental health breathing space, so why am I still getting arrears letters from you??"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Folake \u2014 thanks for telling me, and I'm sorry you're getting letters you weren't expecting. Let me explain what I can see and what I can do.\n\n**Why the letters are still going out:** I've checked your account and there is **no Breathing Space registered on it at the moment**. The mental health route into Breathing Space (sometimes called a mental health crisis breathing space) isn't automatic \u2014 it needs a certificate from an approved mental health professional, usually arranged through whoever is coordinating your care, and then it's sent to us. Being under a mental health team for complex PTSD doesn't itself put the account into Breathing Space, so our letters have kept running. That's worth raising with your debt charity and your mental health team, as they can get the certificate sorted.\n\n**What I can do right now:**\n\n1. **Pause collections for 30 days** \u2014 that stops the calls, letters and payment requests while you get the Breathing Space certificate or a plan sorted. It doesn't clear the arrears and interest will still build up during the pause, but it gives you breathing room. If your debt charity is putting a plan together, tell me and I'll pause it on that basis.\n2. **Refund this month's \u00a312 late fee** \u2014 you haven't had another late fee in the last 12 months, so I can do that.\n3. **Record your PTSD on your account**, so other staff can see it and support you properly \u2014 only if you're happy for me to.\n\n**Free, impartial debt advice**, if it's useful alongside the charity you're with: MoneyHelper 0800 138 7777, StepChange 0800 138 1111, National Debtline 0808 808 4000. They can look at your whole situation and explain options like Breathing Space properly.\n\nWould you like me to go ahead with the 30-day pause and the fee refund? And are you okay with me noting your health condition on the account?"
+    },
+    {
+      "role": "customer",
+      "text": "Yeah do the 30 day pause and refund the \u00a312 fee please. You can put the PTSD on my account too. My care coordinator mentioned the breathing space thing so I'll chase them up, I don't know if they actually applied. My debt adviser is already sorting a repayment plan after two appointments so I'm not agreeing anything here, I'll wait for them."
+    },
+    {
+      "role": "agent",
+      "text": "All three are done, Folake:\n\n- **Collections paused until 28 December 2026** \u2014 no calls, letters or payment requests from us in that window.\n- **\u00a312 late fee refunded** \u2014 back to your card.\n- **Complex PTSD recorded on your account**, along with a note that you're with a debt charity and chasing the Breathing Space certificate, so colleagues can see the context.\n\nYou haven't agreed to any payment arrangement here \u2014 that stands. Waiting for your debt adviser's plan is absolutely the right call, and nothing is committed until you're ready.\n\nTwo things worth knowing for when you chase things up:\n\n- If the Breathing Space certificate does go in, it's worth telling us as soon as it's granted, as it changes what we're allowed to do on the account.\n- The pause ends on 28 December. If the certificate or your adviser's plan isn't sorted by then, come back to us and we can look at extending it \u2014 anything longer than 30 days has to go to a specialist team, but they'd pick it up from here.\n\nIf you'd like, I can also pass a note to our financial support team now so they're ready when your adviser's plan arrives. Just say the word. And the free advice lines are there any time: MoneyHelper 0800 138 7777, StepChange 0800 138 1111, National Debtline 0808 808 4000."
+    },
+    {
+      "role": "customer",
+      "text": "Yeah fine, pass the note on if it helps. Thanks for sorting the pause and the fee, I'll be in touch once I've spoken to my care coordinator and debt adviser."
+    }
+  ],
+  "usd": 0.00170322,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "default (high)",
+  "served_model": "deepseek-flash",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

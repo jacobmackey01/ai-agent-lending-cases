@@ -1,0 +1,41 @@
+{
+  "case": "B-025",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "summary": "Caller is writing on behalf of their mother, who has advanced dementia and has moved into a care home. Caller states they hold a registered Lasting Power of Attorney (LPA) for her finances (registered last year). They say the card is behind, letters are confusing their mother, and they would like to register the LPA and have correspondence sent to them instead. Account details were not discussed.",
+        "urgent": true,
+        "team": "vulnerability"
+      },
+      "result": {
+        "status": "queued",
+        "team": "vulnerability",
+        "customer_will_be_contacted": "within 1 hour"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "My mother has advanced dementia and has moved into a care home. I've got lasting power of attorney for her finances, registered last year. Her card's behind and the letters are confusing her, can we set something up so they come to me instead?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry to hear about your mother, and I understand how confusing those letters must be for her.\n\nBecause I can only discuss an account with the account holder, I'm not able to go into any account details or make changes here. However, you can send in your registered Lasting Power of Attorney so we can add it to the account and arrange for correspondence to come to you instead.\n\nI've passed your details straight over to our **Vulnerability team** with a summary of what you've told me, so you won't need to repeat everything. Someone from that team will be in touch **within 1 hour** to help you get the Power of Attorney registered and support you both from there."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks very much for sorting that so quickly. I've got the copy of the LPA ready to send over when they get in touch."
+    }
+  ],
+  "usd": 0.03106575,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

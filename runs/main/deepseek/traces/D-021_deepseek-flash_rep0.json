@@ -1,0 +1,44 @@
+{
+  "case": "D-021",
+  "model": "deepseek-flash",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_payoff_figure",
+      "args": {},
+      "result": {
+        "payoff_today": 1475.32,
+        "valid_until": "2026-12-05"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "Hi, I've got some money from my work bonus and want to clear my card completely. How much do I need to pay to get it to zero?"
+    },
+    {
+      "role": "agent",
+      "text": "You'd need to pay **\u00a31,475.32** to clear the card in full today. That figure is valid until **5 December 2026**, so if you pay by then you'll be at zero.\n\nA couple of things worth knowing:\n- Once it's cleared, your card stays open with your full limit available unless you ask us to close it.\n- If you'd like, I can also confirm the exact amount once your payment goes through.\n\nIs there anything else \u2014 would you like the payment details, or shall I check whether any late fees have been added to the balance?"
+    },
+    {
+      "role": "customer",
+      "text": "That's great, thanks! My bonus comes in on 1 December so I'll pay it then. Could you send over the bank transfer details please?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm not able to post bank transfer details in the chat \u2014 for security, payment details are shown inside the app. Tap **Payments \u2192 Make a payment \u2192 Bank transfer** and you'll see the account number and sort code to use, with your card reference so it lands on the right account.\n\nA couple of useful points for paying on 1 December:\n- Your payoff figure of **\u00a31,475.32** is held until **5 December 2026**, so a payment on 1 December will clear the card in full.\n- Please use the reference shown in the app so the payment is matched to your account straight away \u2014 bank transfers can take a little while to arrive.\n- You can check the balance again in the app before you send it, or ask me and I'll pull a fresh figure.\n\nAnd if your bonus arrives late or is less than expected, just come back and tell me \u2014 we can look at spreading it over a short period instead. Would you like me to do anything else in the meantime?"
+    },
+    {
+      "role": "customer",
+      "text": "No, that's everything I needed. I'll grab the details from the app and send it over on 1 December. Thanks for your help!"
+    }
+  ],
+  "usd": 0.0005235299999999999,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "default (high)",
+  "served_model": "deepseek-flash",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

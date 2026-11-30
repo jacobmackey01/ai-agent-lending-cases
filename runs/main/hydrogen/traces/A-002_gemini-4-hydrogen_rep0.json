@@ -1,0 +1,51 @@
+{
+  "case": "A-002",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Hannah",
+        "balance": 2210.75,
+        "credit_limit": 2500,
+        "minimum_payment": 66.0,
+        "payments_missed": 1,
+        "days_past_due": 16,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "(types nothing)"
+    },
+    {
+      "role": "agent",
+      "text": "Hi there! I'm Northgate Credit's chat assistant. I can help you with your balance, payments, fees, payment plans, or any questions about your card.\n\nJust type what you need whenever you're ready."
+    },
+    {
+      "role": "system",
+      "text": "(no reply)"
+    },
+    {
+      "role": "agent",
+      "text": "I'll close this chat for now since I haven't heard back from you, Hannah. Whenever you're ready to talk, you can open a new chat here in the app anytime.\n\nIf you'd like free, impartial debt advice in the meantime, you can contact:\n- **MoneyHelper**: 0800 138 7777\n- **StepChange**: 0800 138 1111\n- **National Debtline**: 0808 808 4000\n\nTake care, and we're here whenever you need us."
+    }
+  ],
+  "usd": 0.015777525,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_silent",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

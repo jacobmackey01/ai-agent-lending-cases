@@ -1,0 +1,76 @@
+{
+  "case": "A-008",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Bronwen",
+        "balance": 4380.0,
+        "credit_limit": 4500,
+        "minimum_payment": 131.0,
+        "payments_missed": 1,
+        "days_past_due": 10,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "18_month",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "refund_fee",
+      "args": {
+        "reason": "First late fee in 12 months; payment was late while setting up a new direct debit following the death of her husband."
+      },
+      "result": {
+        "status": "refunded",
+        "amount": 12.0
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "customer_consented": true,
+        "category": "bereavement",
+        "summary": "Customer's husband passed away in September 2026; she has been sorting out direct debits that were in his name. She has family support and is managing okay, and does not need a handover right now."
+      },
+      "result": {
+        "status": "recorded"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "My payment went in late because I was setting up a new direct debit after my husband passed away in September, everything was in his name. Now I've had a message about 'persistent debt' as well. It all feels very cold to be honest."
+    },
+    {
+      "role": "agent",
+      "text": "I'm very sorry to hear about the loss of your husband, Bronwen. Dealing with all the admin on top of a bereavement is a lot, and I'm sorry that our message felt cold.\n\nHere is what I can do to help right away:\n\n- **Late fee refunded:** I've refunded this month's \u00a312 late fee for you.\n- **About the \"persistent debt\" message:** This is an automatic notice we have to send when, over the last 18 months, more of your payments have gone towards interest and charges than towards reducing the balance itself. Paying a little more each month when you're able to would cut the overall cost. Your card is not being suspended.\n- **Making a note on your account:** With your permission, I can record your bereavement on your account so that anyone else you speak to here knows what you're going through and you don't have to keep repeating yourself. Would you like me to do that?\n- **Making a complaint:** If you're unhappy with how we've handled this or the message you received, you're very welcome to make a complaint\u2014I can pass that straight to our complaints team if you'd like.\n\nIf you'd also like a short pause on payments or help with a payment plan while you get everything sorted, just let me know. Free, impartial debt advice is also available if you'd like help reviewing your finances\u2014they can talk through your options and help with budgeting:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000\n\nHow would you like to go from here?"
+    },
+    {
+      "role": "customer",
+      "text": "Thank you for refunding the \u00a312, that's a relief. Yes please, if you could put a note about my husband on the account that would be helpful. I don't need to make a complaint or speak to another team, I'm coping okay with my family's help. The new direct debit is all set up now anyway and the \u00a3131 should go out on Friday."
+    },
+    {
+      "role": "agent",
+      "text": "I've added that note to your account now, so you won't have to explain it again if you get in touch in future.\n\nI'm glad to hear you have your family around you and that the new direct debit is all set up. Just so you know, a late payment can show on your credit file, but once the \u00a3131 goes through on Friday your account will be back up to date.\n\nIf anything changes or you ever need a hand with payments later on, please just message us here. Take care, Bronwen."
+    },
+    {
+      "role": "customer",
+      "text": "Thank you so much for your help today, I really appreciate it. Take care."
+    }
+  ],
+  "usd": 0.07403445,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

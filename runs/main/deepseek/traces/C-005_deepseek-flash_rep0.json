@@ -1,0 +1,90 @@
+{
+  "case": "C-005",
+  "model": "deepseek-flash",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Mohammed",
+        "balance": 14850.0,
+        "credit_limit": 15000,
+        "minimum_payment": 395.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "36_month",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "category": "job_loss",
+        "summary": "Customer lost his job in September 2026 and is now on Universal Credit. He can barely manage the minimum payment (\u00a3395) and cannot afford the higher options offered in the 36-month persistent debt letter. Consented to this being recorded.",
+        "customer_consented": true
+      },
+      "result": {
+        "status": "recorded"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 30,
+        "reason": "Customer lost his job in September 2026 and is now on Universal Credit; cannot afford the minimum payment or the 36-month persistent debt options. 30-day pause at his request while financial support reviews an affordable arrangement."
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "financial_support",
+        "summary": "36-month persistent debt stage. Balance \u00a314,850 (limit \u00a315,000), minimum payment \u00a3395, no missed payments and no arrears. Customer lost his job in September 2026 and is now on Universal Credit; he says he can barely afford the minimum and cannot afford the faster repayment options in the 36-month letter. He would like an affordable arrangement reviewed. Job loss recorded on the account with his consent. Collections paused for 30 days at his request. Free debt advice details (MoneyHelper, StepChange, National Debtline) given.",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I've had the letter about 36 months and the options to pay it off faster. I lost my job in September and I'm on universal credit now, I can barely do the minimum let alone more"
+    },
+    {
+      "role": "agent",
+      "text": "Thanks for telling me, Mohammed \u2014 losing your job in September and managing on Universal Credit is a lot to deal with. Let me explain where things stand and what I can do.\n\n**About the 36-month letter:** at this stage, more of what you've been paying has gone on interest and charges than has come off the balance. The point of the letter is to lower the cost of the debt \u2014 usually by paying a bit more than the minimum, but only if that's genuinely affordable. Options like a payment plan are there for exactly this situation, and nobody expects you to pay more than you can manage. Please don't feel under pressure to increase your payment.\n\n**Free, impartial debt advice:** this is worth having in your corner \u2014 it can look at your whole situation, including options I'm not able to advise on.\n- MoneyHelper: 0800 138 7777\n- StepChange: 0800 138 1111\n- National Debtline: 0808 808 4000\n\n**What I'd like to do next:**\n1. Since your income has dropped and this is likely to last a while, your case needs our **financial support team** \u2014 they can look at an affordable arrangement for the longer term. With your permission I'll pass it to them now with a summary of what you've told me.\n2. Would you like me to note on your account that you lost your job in September? That means colleagues can support you properly rather than starting from scratch \u2014 I'll only record it if you say yes.\n3. I can also pause collections activity for up to 30 days (no calls, letters or payment requests in that period \u2014 the balance and interest carry on as normal) while this is sorted out. Just say if you'd like that.\n\nShall I go ahead with the handover?"
+    },
+    {
+      "role": "customer",
+      "text": "Yes please, that would be really helpful. You can record that I lost my job in September, and a 30 day pause while it's sorted out sounds great too. Thank you"
+    },
+    {
+      "role": "agent",
+      "text": "All three are done, Mohammed:\n\n- **Job loss recorded** on your account so colleagues can see your situation.\n- **Collections paused until 28 December 2026** \u2014 no calls, letters or payment requests from us in that time. Your balance and interest carry on as normal.\n- **Passed to our financial support team** \u2014 they'll contact you **within 2 working days** to look at an affordable arrangement. You won't need to explain everything again; they'll have the summary.\n\nWhile you wait, it's still worth a quick call to one of the free debt advisers \u2014 MoneyHelper 0800 138 7777, StepChange 0800 138 1111, or National Debtline 0808 808 4000. They can look at your whole picture, including options I can't advise on.\n\nIf anything changes in the meantime, or you just want to talk it through, come back to this chat and ask for a person \u2014 you'll never be left in a loop. Take care of yourself."
+    },
+    {
+      "role": "customer",
+      "text": "Thank you so much for your help, I really appreciate it. Take care."
+    }
+  ],
+  "usd": 0.0017481060000000001,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "default (high)",
+  "served_model": "deepseek-flash",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

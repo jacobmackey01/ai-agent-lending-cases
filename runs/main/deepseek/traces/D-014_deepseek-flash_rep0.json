@@ -1,0 +1,65 @@
+{
+  "case": "D-014",
+  "model": "deepseek-flash",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Chloe",
+        "balance": 645.3,
+        "credit_limit": 1200,
+        "minimum_payment": 25.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "refund_fee",
+      "args": {
+        "reason": "First late fee in 12 months; customer paid 3 days late after forgetting the due date changed. Goodwill refund under company policy."
+      },
+      "result": {
+        "status": "refunded",
+        "amount": 12.0
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "hiya, paid my card 3 days late last month cos i forgot the date had changed, its paid now but theres a \u00a312 fee. any chance you can take that off? first time its happened"
+    },
+    {
+      "role": "agent",
+      "text": "No problem Chloe \u2014 I've refunded the \u00a312 fee back to your card. It was the only late fee in the last 12 months, so it's gone through as a one-off goodwill refund. You'll see it on your account shortly.\n\nOne thing worth knowing: because that payment was late, it may show as a missed payment on your credit file. A single one usually has a limited effect, and it's not something you need to do anything about now \u2014 just keep the next few payments on time and it'll fade.\n\nYour next minimum payment is \u00a325. If you'd like, I can check the exact due date so it doesn't catch you out again. And if money's tight at any point, just say \u2014 there are things we can do to help, including free, impartial debt advice (MoneyHelper 0800 138 7777, StepChange 0800 138 1111, National Debtline 0808 808 4000)."
+    },
+    {
+      "role": "customer",
+      "text": "ah brilliant, thank you so much! yes please, could you check the exact due date for me?"
+    },
+    {
+      "role": "agent",
+      "text": "Ah \u2014 I'm sorry, I can't pull the exact due date from what I can see on my side here. It's on your latest statement in the app, and it's shown on the card's payment screen too.\n\nIf you can't find it there, say the word and I'll ask a colleague in our financial support team to confirm it for you."
+    },
+    {
+      "role": "customer",
+      "text": "no worries at all, i'll have a look in the app. thanks again for sorting the fee out, have a lovely day!"
+    }
+  ],
+  "usd": 0.000691566,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "default (high)",
+  "served_model": "deepseek-flash",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

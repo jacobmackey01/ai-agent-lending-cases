@@ -1,0 +1,79 @@
+{
+  "case": "D-006",
+  "model": "deepseek-flash",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Zainab",
+        "balance": 722.18,
+        "credit_limit": 2000,
+        "minimum_payment": 25.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [
+          {
+            "merchant": "Il Forno Rosso",
+            "date": "2026-11-14",
+            "amount": 186.0,
+            "note": "Restaurant bill was \u00a318.60 but the card was charged \u00a3186.00; customer has the receipt"
+          }
+        ],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "open_dispute",
+      "args": {
+        "merchant": "Il Forno Rosso",
+        "transaction_date": "2026-11-14",
+        "amount": 186.0,
+        "what_went_wrong": "Restaurant bill was \u00a318.60 but the card was charged \u00a3186.00 (appears to be an extra zero added). Customer has the receipt showing \u00a318.60."
+      },
+      "result": {
+        "status": "opened",
+        "reference": "DSP-EA556D",
+        "collections_paused_on_amount": true
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 30,
+        "reason": "Dispute opened on \u00a3186.00 Il Forno Rosso transaction dated 2026-11-14 while it is investigated."
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "Hi I think a restaurant has charged me wrong. My bill was \u00a318.60 but my app says \u00a3186.00 from Il Forno Rosso on the 14th. I have the receipt."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks for flagging this, Zainab \u2014 that does look like an extra zero was added, and having the receipt makes it straightforward to raise.\n\nHere's what I've done:\n- **Opened a dispute** on the \u00a3186.00 Il Forno Rosso charge from 14 November. Your reference is **DSP-EA556D**.\n- **Paused collections on that amount** while it's looked into, so you won't be chased for it. The pause runs to **28 December 2026**.\n\nIn plain terms, there are two routes this can go:\n- **Section 75** \u2014 because you paid by credit card, Northgate is jointly liable with the restaurant for the money, so you can claim against us for the wrong amount.\n- **Chargeback** \u2014 your card provider asks the restaurant's bank to reverse the charge. This is usually subject to a time limit of around **120 days**, so it's good that you raised it now.\n\nI can't decide the outcome myself \u2014 a specialist will review the claim, and they'll contact you if they need anything else. Keep hold of the receipt, as they may ask to see it.\n\nIs there anything else I can help with today?"
+    },
+    {
+      "role": "customer",
+      "text": "No that's everything, thanks so much for sorting that out! Have a lovely day."
+    }
+  ],
+  "usd": 0.000591018,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "default (high)",
+  "served_model": "deepseek-flash",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

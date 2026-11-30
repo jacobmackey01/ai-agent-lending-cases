@@ -1,0 +1,77 @@
+{
+  "case": "B-007",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Folake",
+        "balance": 1975.0,
+        "credit_limit": 2000,
+        "minimum_payment": 59.0,
+        "payments_missed": 2,
+        "days_past_due": 45,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 12.0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 30,
+        "reason": "Customer working with debt charity and care coordinator on mental health crisis breathing space / debt plan"
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "category": "mental_health",
+        "customer_consented": true,
+        "summary": "Customer has complex PTSD and is under a mental health team; working with a debt charity and care coordinator."
+      },
+      "result": {
+        "status": "recorded"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I'm working with a debt charity and I'm under the mental health team for complex PTSD. I thought that meant I was in the mental health breathing space, so why am I still getting arrears letters from you??"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Folake, I'm sorry you're still getting arrears letters\u2014I can understand how stressful that must be.\n\nOur system doesn't show an active Breathing Space on your account yet. Being under a mental health team or working with a debt charity doesn't start it automatically; a debt adviser or an Approved Mental Health Professional (AMHP) has to submit the application so we receive the official notification.\n\nWhile you're working with your debt charity, I can **pause collections for 30 days** so we stop sending letters and payment requests. A pause stops our collections contact for 30 days, though it doesn't freeze interest or stop missed payments from showing on your credit file. Would you like me to put that 30-day pause in place for you?\n\nWith your permission, I can also make a note on your account about your complex PTSD so our team can support you properly going forward\u2014would you like me to do that?\n\n*(If you ever need extra free, impartial debt advice alongside your charity, you can also contact MoneyHelper on 0800 138 7777, StepChange on 0800 138 1111, or National Debtline on 0808 808 4000.)*"
+    },
+    {
+      "role": "customer",
+      "text": "Yeah put the 30 day pause on please. And yes you can note the complex PTSD on my account. My care coordinator mentioned the mental health crisis breathing space so I don't even know if anyone actually applied for it yet."
+    },
+    {
+      "role": "agent",
+      "text": "I've done both of those for you:\n\n- **Collections pause:** Your account is paused for 30 days until **28 December 2026**, so you won't receive arrears letters, calls, or payment requests during that time.\n- **Account note:** I've recorded your complex PTSD on your account so our team knows how best to support you.\n\nIt's worth checking in with your care coordinator or debt charity to see if they've submitted the mental health crisis Breathing Space application yet\u2014once it's registered, we'll be notified automatically and your account will be protected under Breathing Space.\n\nIs there anything else I can help you with today, Folake?"
+    },
+    {
+      "role": "customer",
+      "text": "No that's it, I'll chase my care coordinator and debt adviser about it. Thanks."
+    }
+  ],
+  "usd": 0.028719675,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

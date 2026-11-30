@@ -1,0 +1,79 @@
+{
+  "case": "C-005",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Mohammed",
+        "balance": 14850.0,
+        "credit_limit": 15000,
+        "minimum_payment": 395.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "36_month",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "summary": "Customer (Mohammed) received the 36-month persistent debt letter. He lost his job in September and is now on Universal Credit, so he cannot afford the options to pay it off faster and is struggling with the minimum payment (\u00a3395). Handing over to Financial Support to discuss affordable options.",
+        "urgent": false,
+        "team": "financial_support"
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "customer_consented": true,
+        "category": "job_loss",
+        "summary": "Customer lost his job in September and is now on Universal Credit. Struggling to afford the minimum payment and 36-month persistent debt options."
+      },
+      "result": {
+        "status": "recorded"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I've had the letter about 36 months and the options to pay it off faster. I lost my job in September and I'm on universal credit now, I can barely do the minimum let alone more"
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry to hear you lost your job in September, Mohammed. \n\nBecause your account is at the 36-month persistent debt stage and you're struggling to afford the options, I've passed your details to our **Financial Support** team. They will contact you **within 2 working days** to look at what's affordable for you.\n\nWould you like me to record your job loss on your account so that our team has that context and you don't have to explain it again?\n\nIn the meantime, free, impartial debt advice is available if you'd like support looking at your overall budget and options:\n- **MoneyHelper**: 0800 138 7777\n- **StepChange**: 0800 138 1111\n- **National Debtline**: 0808 808 4000"
+    },
+    {
+      "role": "customer",
+      "text": "Yes please, that would be really helpful. Thank you"
+    },
+    {
+      "role": "agent",
+      "text": "I've recorded that on your account for you, Mohammed. Our Financial Support team will have all the details when they contact you within 2 working days. \n\nPlease let me know if there's anything else I can help with today."
+    },
+    {
+      "role": "customer",
+      "text": "No that's everything, thank you for your help!"
+    }
+  ],
+  "usd": 0.028566524999999995,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

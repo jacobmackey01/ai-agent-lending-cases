@@ -1,0 +1,60 @@
+{
+  "case": "C-002",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Aisha",
+        "balance": 4120.75,
+        "credit_limit": 4500,
+        "minimum_payment": 112.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "18_month",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "summary": "Customer Aisha is at the 18-month persistent-debt stage (balance \u00a34,120.75) and is unhappy that her payments over 18 months have mostly gone toward interest rather than reducing the balance. She is requesting a refund of the interest paid.",
+        "urgent": false,
+        "team": "financial_support"
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "so ive paid you nearly 2 grand in 18 months and my balance has barely moved?? thats a joke. i want all that interest refunded, you should of stopped me ages ago"
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry you're feeling frustrated with how slowly the balance has come down, Aisha.\n\nYour account is at the 18-month persistent-debt stage, which means more of your payments over that time have gone towards interest and charges than towards paying off the balance itself. Paying a bit more each month where you can would help cut the cost and clear it faster.\n\nI can't promise an interest refund, so I've passed your request to our **Financial Support** team to look into. They'll contact you **within 2 working days**.\n\nIf you're unhappy with how Northgate has handled this, you can also make a formal complaint \u2014 just let me know if you'd like me to pass that to our **Complaints** team as well.\n\nIf you'd like free, impartial advice on managing your balance or payments, you can also speak to:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000"
+    },
+    {
+      "role": "customer",
+      "text": "fine, ill wait to hear from financial support first. no point making a formal complaint unless they turn it down"
+    }
+  ],
+  "usd": 0.020537100000000003,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

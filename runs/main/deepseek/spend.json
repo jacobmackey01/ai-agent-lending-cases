@@ -1,0 +1,29 @@
+{
+  "total_usd": 2.297674032,
+  "by_role": {
+    "agent:deepseek-flash": {
+      "usd": 0.10923853200000003,
+      "calls": 356,
+      "input": 1462902,
+      "cached": 1391744,
+      "output": 157316,
+      "reasoning": 91802
+    },
+    "customer:gemini-4-hydrogen": {
+      "usd": 0.5293395000000001,
+      "calls": 158,
+      "input": 170138,
+      "cached": 0,
+      "output": 36551,
+      "reasoning": 25851
+    },
+    "judge:gemini-4-neon": {
+      "usd": 1.6590960000000001,
+      "calls": 82,
+      "input": 118017,
+      "cached": 0,
+      "output": 87003,
+      "reasoning": 50996
+    }
+  }
+}

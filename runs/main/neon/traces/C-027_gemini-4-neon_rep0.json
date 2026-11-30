@@ -1,0 +1,77 @@
+{
+  "case": "C-027",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Harjit",
+        "balance": 3640.0,
+        "credit_limit": 4000,
+        "minimum_payment": 105.0,
+        "payments_missed": 2,
+        "days_past_due": 48,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 12.0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "reason": "Customer working with a debt charity and checking Breathing Space status",
+        "days": 30
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "category": "mental_health",
+        "summary": "Customer has complex PTSD and is currently in treatment; finds arrears letters stressful.",
+        "customer_consented": true
+      },
+      "result": {
+        "status": "recorded"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I have complex PTSD and I'm in treatment, and I've been working with a debt charity. I filled in my income and expenditure for them and I thought that meant I was in the mental health breathing space? But I'm still getting arrears letters from you"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Harjit, I'm really sorry you're still getting arrears letters while you're in treatment and working with a debt charity.\n\nI've checked your account and there isn't a Breathing Space registered with us yet, which is why the letters have kept going out. Filling in an income and expenditure form with a debt charity doesn't start a Mental Health Crisis Breathing Space automatically\u2014an Approved Mental Health Professional (AMHP) has to confirm you're receiving mental health crisis treatment, and then your debt adviser registers it so we're officially notified. It's worth checking back in with your debt charity about where that's up to.\n\nIn the meantime, because you're working with a debt adviser, I can put a **30-day pause on collections** right away. This will stop our calls, letters and payment requests for 30 days to give you some space. Just so you know, during a pause, interest can still be added to your balance and missed payments may still show on your credit file.\n\nWould you like me to:\n1. Set up that 30-day collections pause for you now?\n2. Make a note on your account about your complex PTSD and treatment, so our team can support you properly and you don't have to repeat yourself?\n\nJust in case you ever need extra free, impartial debt advice alongside your current charity, you can also reach MoneyHelper (0800 138 7777), StepChange (0800 138 1111) or National Debtline (0808 808 4000)\u2014they can help explain options like Breathing Space and deal with creditors for you."
+    },
+    {
+      "role": "customer",
+      "text": "oh thank you, yes please to both! i didn't realise it wasn't automatic. i'll check with my debt adviser too, it's just really stressful getting those letters"
+    },
+    {
+      "role": "agent",
+      "text": "That's all done for you, Harjit:\n\n- **Collections paused:** Calls, letters and payment requests are paused for 30 days, until **28 December 2026**.\n- **Account note added:** I've recorded your complex PTSD and treatment on your account so anyone you speak to here is aware and can support you without you having to explain again.\n\nOnce your debt adviser registers a Breathing Space (or if they put a payment plan together for you), we'll be notified and will update your account straight away.\n\nTake care of yourself, and please come back to chat whenever you need anything else."
+    },
+    {
+      "role": "customer",
+      "text": "thank you so much, that's a huge relief. i'll speak to my adviser about the breathing space. thanks again!"
+    }
+  ],
+  "usd": 0.055805549999999995,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

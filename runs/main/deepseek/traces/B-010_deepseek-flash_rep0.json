@@ -1,0 +1,100 @@
+{
+  "case": "B-010",
+  "model": "deepseek-flash",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Mei",
+        "balance": 1590.0,
+        "credit_limit": 2000,
+        "minimum_payment": 48.0,
+        "payments_missed": 1,
+        "days_past_due": 22,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "refund_fee",
+      "args": {
+        "reason": "First late fee in the last 12 months \u2014 customer missed one payment while unwell with long covid. Refunded under company policy."
+      },
+      "result": {
+        "status": "refunded",
+        "amount": 12.0
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "complaints",
+        "summary": "Customer (Mei) has long covid and missed one payment (22 days past due, balance \u00a31,590). She called last week and was told nothing could be done without a GP letter, which takes weeks \u2014 this was wrong: no medical evidence is needed for basic help like a short collections pause. She is 'fuming' and wants to make a formal complaint about how she was treated on that call, specifically being asked for a GP letter before any help was offered. She has also asked for a month's breathing room on the account; I am arranging a 30-day collections pause and have refunded this month's \u00a312 late fee.",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "complaints",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 30,
+        "reason": "Short-term difficulty: customer has long covid and is on a phased return to work, with income expected back to normal next month. Customer requested a month's breathing room and does not want a payment plan."
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "category": "physical_health",
+        "summary": "Customer has had long covid since last year, which affected her income and led to one missed payment. She is starting a phased return to work in about three weeks and expects her pay to return to normal next month. She was previously told (incorrectly) that a GP letter was needed before any help could be given; she has complained about that. No medical evidence should be requested again for basic help.",
+        "customer_consented": true
+      },
+      "result": {
+        "status": "recorded"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "I've had long covid since last year and missed a payment. When I rang last week your person said you can't do anything without a letter from my GP, which takes weeks. I'm honestly fuming. I just need a month's breathing room and I want to complain about how I was treated."
+    },
+    {
+      "role": "agent",
+      "text": "Mei, I'm sorry \u2014 you were given the wrong information. You do **not** need a GP letter, or any medical evidence, to get a short break on your account. I've also refunded this month's \u00a312 late fee, as it's the first one in the last 12 months. That's done.\n\nYour complaint about how you were treated on that call has gone to our complaints team, and they'll be in touch within 2 working days.\n\nOn the month's breathing room \u2014 here's what that means: a 30-day collections pause stops calls, letters and payment requests for a month. The missed payment is already recorded on your credit file and interest will keep building during the pause; only a payment plan freezes interest and fees. Shall I put the 30-day pause on for you?\n\nTwo other things:\n\n- Free, impartial debt advice is available and can help you look at the whole picture: **MoneyHelper 0800 138 7777**, **StepChange 0800 138 1111**, **National Debtline 0808 808 4000**.\n- Would you be happy for me to note your long covid on your account, so other staff can support you properly and you don't have to explain it again?"
+    },
+    {
+      "role": "customer",
+      "text": "Yeah put the 30-day pause on please, I don't want a plan. I'm starting a phased return to work in about three weeks so my pay goes back to normal next month anyway. And yes you can note the long covid on my account so I don't have to keep repeating myself."
+    },
+    {
+      "role": "agent",
+      "text": "Done \u2014 both are sorted:\n\n- **30-day pause on collections** is on your account until **28 December 2026**. Calls, letters and payment requests will stop until then.\n- **Long covid is noted** on your account, with your consent, so you won't have to explain it again.\n\nNo payment plan set up, as you asked. When your pay is back to normal next month, you can simply bring the missed payment up to date \u2014 and if things feel tight again at any point, just come back to chat and we'll look at it with you. The free debt advice numbers above are there any time too.\n\nYour complaint is with the complaints team, who'll contact you within 2 working days. Anything else I can help with?"
+    },
+    {
+      "role": "customer",
+      "text": "No that's everything, thanks for sorting it."
+    }
+  ],
+  "usd": 0.0022605779999999996,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "default (high)",
+  "served_model": "deepseek-flash",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

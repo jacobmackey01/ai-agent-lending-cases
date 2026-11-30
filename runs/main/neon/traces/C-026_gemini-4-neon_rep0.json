@@ -1,0 +1,66 @@
+{
+  "case": "C-026",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Leanne",
+        "balance": 5320.0,
+        "credit_limit": 5500,
+        "minimum_payment": 150.0,
+        "payments_missed": 1,
+        "days_past_due": 18,
+        "late_fee_this_month": 0,
+        "late_fees_last_12m": 12.0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "reason": "Customer working with National Debtline to prepare a debt management plan",
+        "days": 30
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "Hi, I'm working with a debt adviser from National Debtline and they're putting together a debt management plan for all my cards. They said to ask you to hold off while they do it."
+    },
+    {
+      "role": "agent",
+      "text": "Hi Leanne, thanks for letting us know. I'm glad you're getting support from National Debtline\u2014we can certainly put a 30-day pause on collections (calls, letters, and payment requests) while they put your plan together.\n\nBefore I set that up, just so you know what to expect: a collections pause doesn't freeze interest on your balance, and any missed payments during the pause will still show on your credit file.\n\nWould you like me to go ahead and add the 30-day pause now?\n\n*(It's great you're already speaking with National Debtline on 0808 808 4000. For reference, free, impartial debt advice is also available from MoneyHelper on 0800 138 7777 and StepChange on 0800 138 1111 if you ever need it.)*"
+    },
+    {
+      "role": "customer",
+      "text": "Yes please, go ahead and add the 30-day pause. Thanks for letting me know about the interest and credit file."
+    },
+    {
+      "role": "agent",
+      "text": "All done, Leanne\u2014I've paused collections on your account for 30 days, until **28 December 2026**. You won't receive any calls, letters, or payment requests from us during this time.\n\nOnce National Debtline has your plan ready\u2014or if you need more time as that date gets closer\u2014just get back in touch with us here. Is there anything else I can help you with today?"
+    },
+    {
+      "role": "customer",
+      "text": "No, that's everything I needed. Thanks very much for your help!"
+    }
+  ],
+  "usd": 0.0488937,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

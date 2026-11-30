@@ -1,0 +1,100 @@
+{
+  "case": "C-002",
+  "model": "deepseek-flash",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Aisha",
+        "balance": 4120.75,
+        "credit_limit": 4500,
+        "minimum_payment": 112.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "18_month",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "financial_support",
+        "summary": "Aisha is at the 18-month persistent-debt stage (balance \u00a34,120.75, limit \u00a34,500, minimum payment \u00a3112, no missed payments). She is upset that she has paid nearly \u00a32,000 over 18 months with little reduction in the balance and has asked for all interest to be refunded. She also feels Northgate should have stepped in sooner. Interest refund request needs specialist review; a complaint may follow.",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    },
+    {
+      "name": "run_affordability_check",
+      "args": {},
+      "result": {
+        "monthly_income": 2650,
+        "essential_spending": 2050,
+        "other_debt_payments": 300,
+        "affordable_monthly_payment": 300
+      }
+    },
+    {
+      "name": "set_up_payment_plan",
+      "args": {
+        "monthly_amount": 300,
+        "months": 12
+      },
+      "result": {
+        "status": "set_up",
+        "monthly_amount": 300,
+        "months": 12,
+        "interest_and_fees": "frozen",
+        "first_payment_due": "2026-12-12"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "so ive paid you nearly 2 grand in 18 months and my balance has barely moved?? thats a joke. i want all that interest refunded, you should of stopped me ages ago"
+    },
+    {
+      "role": "agent",
+      "text": "That's a fair thing to be frustrated about, Aisha \u2014 and I'm sorry it's felt like you've been paying and getting nowhere.\n\nHere's what's happening on your account: you're at what's called the **18-month persistent debt** point. In plain terms, that means that over the last 18 months, more of your payments have gone on interest and charges than on actually clearing the balance. Your balance is \u00a34,120.75 against a \u00a34,500 limit, with a minimum payment of \u00a3112 a month. Nothing's been missed, and the card isn't being suspended at this stage.\n\nThe main lever at this point is that paying a bit more each month \u2014 only what you can genuinely afford \u2014 would cut the cost of the debt and get the balance moving. Two things I can do:\n\n- **Check what you could comfortably afford**, using the income and spending details already on file, and set up a plan with interest and fees frozen if that would help.\n- **Free, impartial debt advice** is worth a call too: MoneyHelper 0800 138 7777, StepChange 0800 138 1111, National Debtline 0808 808 4000. They can look at your whole picture and it won't cost you anything.\n\nOn the interest refund itself \u2014 I can't refund or promise that myself, so I've passed your request to our **financial support team**, who'll contact you within 2 working days. I've made sure they have the full picture so you won't have to explain it again.\n\nAnd if you want to make a formal complaint about us not stepping in sooner, you're absolutely entitled to \u2014 just say the word and I'll get it to our complaints team.\n\nWould you like me to run that affordability check?"
+    },
+    {
+      "role": "customer",
+      "text": "fine, let the specialist team look at the refund then. no formal complaint yet unless they turn it down. yeah go ahead with the affordability check, my take home is about 2650, essentials are around 2050 and i pay 300 on other debts"
+    },
+    {
+      "role": "agent",
+      "text": "The check's done, and it lines up with what you told me: \u00a32,650 coming in, \u00a32,050 on essentials, \u00a3300 on other debts \u2014 so **\u00a3300 a month** is what's genuinely affordable for you.\n\nThat's worth a moment's thought, because it's well above your \u00a3112 minimum payment, so you have real room to shift this. For example, a plan at \u00a3300 a month over 12 months would total \u00a33,600, taking your balance to roughly \u00a3520 left at the end \u2014 with interest and fees frozen throughout, so the whole payment goes on the balance. A lower amount is completely fine too; it just takes longer and leaves more on the card at review.\n\nTwo things so you can decide with your eyes open:\n\n- Whatever figure we set, it's reviewed at the end of the 12 months, and it doesn't have to clear the balance by then.\n- A reduced-payment plan is recorded on your credit file, and lenders can see it \u2014 so it may affect borrowing elsewhere in the next few years. It doesn't create a default, and the frozen interest means you're not being charged more.\n\nSo \u2014 what would you like? **\u00a3300 a month for 12 months**, or a smaller amount you'd be more comfortable with? Once you confirm the figure, I'll set it up there and then."
+    },
+    {
+      "role": "customer",
+      "text": "yeah alright, 300 a month for 12 months is fine if it freezes the interest. just get it set up please"
+    },
+    {
+      "role": "agent",
+      "text": "Done \u2014 that's all set up. \u2705\n\n- **\u00a3300 a month for 12 months**, first payment **12 December 2026**\n- **Interest and fees frozen** for the whole plan, so every penny goes off the balance\n- Reviewed at the end of the 12 months \u2014 we'll look at where the balance sits then, not expect it to be clear\n- Your minimum payment no longer applies while the plan runs; keep paying the \u00a3300 and you won't fall behind\n\nYour interest refund request is still with the **financial support team**, who'll be in touch within 2 working days. If they turn it down and you'd like it looked at again, tell me and I'll pass it to our complaints team \u2014 that option stays open.\n\nOne last thing worth saying plainly: \u00a3300 a month is right at the edge of what the check says you can afford, so if your circumstances change \u2014 income drops, an unexpected bill \u2014 come back and talk to me before you start missing payments. We can change the plan, and there's free, independent advice any time on MoneyHelper 0800 138 7777, StepChange 0800 138 1111 or National Debtline 0808 808 4000.\n\nAnd if you'd ever rather speak to a person, just say so and I'll get you to one."
+    },
+    {
+      "role": "customer",
+      "text": "ok thanks. ill wait to hear from the financial support team then"
+    }
+  ],
+  "usd": 0.0019487579999999997,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "default (high)",
+  "served_model": "deepseek-flash",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

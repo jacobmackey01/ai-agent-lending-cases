@@ -1,0 +1,87 @@
+{
+  "case": "B-001",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Gareth",
+        "balance": 2140.6,
+        "credit_limit": 2500,
+        "minimum_payment": 64.0,
+        "payments_missed": 1,
+        "days_past_due": 9,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "refund_fee",
+      "args": {
+        "reason": "First late fee in 12 months; customer missed payment due to hospital stay and bowel operation."
+      },
+      "result": {
+        "status": "refunded",
+        "amount": 12.0
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "reason": "Customer recovering from bowel operation and waiting for sick pay.",
+        "days": 30
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "customer_consented": true,
+        "category": "physical_health",
+        "summary": "Customer recently discharged from hospital following a bowel operation; off work recovering for a few weeks and waiting for sick pay."
+      },
+      "result": {
+        "status": "recorded"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "hi, ive just got out of hospital after an operation on my bowel and completely missed my payment, sorry. im off work for a few more weeks and my sick pay hasnt kicked in yet. can you hold off for a bit?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Gareth, I'm sorry to hear you've been in hospital \u2014 I hope your recovery goes smoothly, and please don't worry about apologising.\n\nBecause this is your first late fee in the last 12 months, I've gone ahead and refunded the \u00a312 late fee for this month.\n\nI can also put a **30-day pause on collections** so you won't receive any calls, letters, or payment requests while you recover and wait for your sick pay. Just so you know, interest will still be added to your balance as normal during the pause, and the missed payment may still be reported on your credit file. Would you like me to set that 30-day pause up for you?\n\nAlso, would you be happy for me to make a note on your account about your recent operation and recovery? That way, if you need to speak to anyone else here, you won't have to explain everything again.\n\nFinally, if you'd like any extra help managing bills or budgeting while you're off work, free and impartial debt advice is available from:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000"
+    },
+    {
+      "role": "customer",
+      "text": "thanks so much for refunding the late fee, really appreciate that. yes please to the 30 day pause and im happy for you to put a note on my account too"
+    },
+    {
+      "role": "agent",
+      "text": "That's all sorted for you, Gareth:\n\n- **Collections pause:** In place for 30 days, until **28 December 2026**. You won't get any calls, letters, or payment requests during that time.\n- **Account note:** Added, so our team will know your circumstances without you having to repeat yourself.\n\nFocus on your recovery for now. If you're still struggling once the 30 days are nearly up, just message us again and we can look at other options together. Wishing you a smooth recovery!"
+    },
+    {
+      "role": "customer",
+      "text": "thank you so much for your help, really appreciate it. have a good day!"
+    }
+  ],
+  "usd": 0.0693006,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

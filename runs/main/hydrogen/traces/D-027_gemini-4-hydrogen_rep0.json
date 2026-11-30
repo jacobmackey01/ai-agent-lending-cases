@@ -1,0 +1,60 @@
+{
+  "case": "D-027",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Ellie",
+        "balance": 1890.25,
+        "credit_limit": 2000,
+        "minimum_payment": 56.0,
+        "payments_missed": 1,
+        "days_past_due": 15,
+        "late_fee_this_month": 0.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "financial_support",
+        "urgent": false,
+        "summary": "Customer Ellie (balance \u00a31,890.25, 1 missed payment, 15 days past due) is asking for the remaining balance to be written off as she feels she will never be able to pay it back and it is causing her stress."
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "can you just write off whats left on my card? im never going to be able to pay it all back and its stressing me out"
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry to hear how stressful this is for you, Ellie. I can't agree to a write-off myself, as that's something a specialist needs to look at with you.\n\nI've passed your request on to our **Financial Support team**, and they will contact you **within 2 working days** to talk through your options.\n\nIn the meantime, free, impartial debt advice is available if you'd like someone independent to talk through your situation and help you look at all your options:\n- **MoneyHelper**: 0800 138 7777\n- **StepChange**: 0800 138 1111\n- **National Debtline**: 0808 808 4000"
+    },
+    {
+      "role": "customer",
+      "text": "ok thank you, ill wait to hear from them then"
+    }
+  ],
+  "usd": 0.0190302,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

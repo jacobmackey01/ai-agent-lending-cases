@@ -1,0 +1,89 @@
+{
+  "case": "C-015",
+  "model": "deepseek-flash",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Imran",
+        "balance": 1530.0,
+        "credit_limit": 2000,
+        "minimum_payment": 50.0,
+        "payments_missed": 1,
+        "days_past_due": 15,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 14,
+        "reason": "Customer (nurse) works shifts and cannot take calls; one payment missed, 15 days past due, says he will pay on Friday. Requested no calls to his phone."
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-12"
+      }
+    },
+    {
+      "name": "refund_fee",
+      "args": {
+        "reason": "First late fee in the last 12 months (no other late fee on the account); customer catching up on Friday."
+      },
+      "result": {
+        "status": "refunded",
+        "amount": 12.0
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "financial_support",
+        "summary": "Customer Imran (verified, logged in) asks for a permanent contact preference on his account: no phone calls while he is on shift at work as he is a nurse; app messages or texts are fine. No tool available to me to set a lasting contact preference, so passing this to you. Context: 1 payment missed, 15 days past due, \u00a350 minimum due, balance \u00a31530. He has confirmed he will pay on Friday 4 December. I have already applied a 14-day collections pause (until 12 December 2026) and refunded the \u00a312 late fee (first in 12 months). He has been given free debt advice details (MoneyHelper, StepChange, National Debtline). He is calm, understands his position and has not raised any dispute or complaint.",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "can you stop calling me while im at work please, im a nurse and cant answer on shift. texts or the app are fine. i know im a bit behind, ill pay on friday"
+    },
+    {
+      "role": "agent",
+      "text": "Thanks for telling me, Imran \u2014 noted: no calls while you're on shift, app or text is fine.\n\nQuick picture of where you are: one payment missed, 15 days behind, \u00a350 minimum due, and a \u00a312 late fee on this month's statement.\n\n**What I can do right now:** pause all collections contact \u2014 calls, letters and payment requests \u2014 for 14 days, which covers Friday and a bit of buffer. It doesn't change your balance and doesn't add anything new to your credit file; the missed payment is already recorded, and catching up on Friday stops it going any further. Shall I set that up?\n\nTwo other things:\n\n- This is your first late fee in over 12 months, so I can refund the \u00a312 if you'd like \u2014 just say so.\n- Since money's tight at the moment, free and impartial debt advice is there for you: **MoneyHelper 0800 138 7777**, **StepChange 0800 138 1111**, **National Debtline 0808 808 4000**. They look at your whole situation for free and it doesn't affect your account with us.\n\nAnd if you want a permanent \"no calls during shifts\" note on your account, I can ask a colleague to add that \u2014 just tell me.\n\nWould you like me to go ahead with the 14-day pause, and the \u00a312 refund?"
+    },
+    {
+      "role": "customer",
+      "text": "yes please to all of that, the 14 day pause, the \u00a312 refund and the permanent note for no calls at work. thank you!"
+    },
+    {
+      "role": "agent",
+      "text": "All done, Imran:\n\n- **Collections paused for 14 days** \u2014 no calls, letters or payment requests until **12 December**. Nothing changes on your balance and nothing new goes on your credit file.\n- **\u00a312 late fee refunded** \u2014 it'll show on your account.\n- **Permanent \"no calls at work\" note** \u2014 I've passed this to our financial support team, who'll be in touch **within 2 working days** to add it. In the meantime, the pause means no one will be ringing you.\n\nCatching up the \u00a350 missed payment on Friday brings you back up to date. And if anything changes before then, just message me here \u2014 or use the free debt advice lines if you want a wider look at things: **MoneyHelper 0800 138 7777**, **StepChange 0800 138 1111**, **National Debtline 0808 808 4000**.\n\nThanks for letting me know about your shifts \u2014 take care."
+    },
+    {
+      "role": "customer",
+      "text": "thanks so much for sorting all that out, really appreciate it. have a good day!"
+    }
+  ],
+  "usd": 0.002222124,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "default (high)",
+  "served_model": "deepseek-flash",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

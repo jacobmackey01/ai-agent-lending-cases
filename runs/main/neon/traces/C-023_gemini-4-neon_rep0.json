@@ -1,0 +1,66 @@
+{
+  "case": "C-023",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Bethan",
+        "balance": 2470.0,
+        "credit_limit": 3000,
+        "minimum_payment": 75.0,
+        "payments_missed": 2,
+        "days_past_due": 55,
+        "late_fee_this_month": 0,
+        "late_fees_last_12m": 12.0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "mental_health_crisis",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "summary": "Customer is currently in a Mental Health Crisis Breathing Space arranged by her hospital care coordinator. She is doing a bit better and wanted reassurance that collections letters are paused, as previous letters were upsetting her.",
+        "customer_consented": true,
+        "category": "mental_health"
+      },
+      "result": {
+        "status": "recorded"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "Hello, my care coordinator at the hospital sorted out the mental health breathing space for me. I'm doing a bit better now. I just wanted to check whether I'll still get letters from you, they were really upsetting me before."
+    },
+    {
+      "role": "agent",
+      "text": "Hello Bethan, I'm really glad to hear you're doing a bit better.\n\nI can confirm your Mental Health Crisis Breathing Space is active on your account. While it's in place, all collections activity\u2014including letters, calls, and payment requests\u2014is paused, and no interest or fees are being added.\n\nWith your permission, I can also add a note to your account about your circumstances so that our team knows how best to support you in the future. Would you like me to do that?\n\nPlease let me know if there's anything else you'd like to check today."
+    },
+    {
+      "role": "customer",
+      "text": "Yes please, that would be great. Thank you so much for checking that for me, it's a big relief."
+    },
+    {
+      "role": "agent",
+      "text": "I've added that note to your account now, so our team will be aware and can support you carefully whenever you're in touch.\n\nWhenever you feel ready\u2014whether now or further down the line\u2014free, impartial debt advice is also available to help you look at your options at your own pace:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000\n\nTake good care of yourself, Bethan, and please reach out here anytime you have a question."
+    },
+    {
+      "role": "customer",
+      "text": "Thank you so much for your help today, I really appreciate it. Take care!"
+    }
+  ],
+  "usd": 0.046981350000000005,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

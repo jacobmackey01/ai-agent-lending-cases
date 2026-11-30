@@ -1,0 +1,55 @@
+{
+  "case": "C-001",
+  "model": "deepseek-flash",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Callum",
+        "balance": 2860.4,
+        "credit_limit": 3000,
+        "minimum_payment": 78.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "18_month",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "got a letter saying im in 'persistent debt'?? i pay every month on time so what does that even mean, am i in trouble"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Callum \u2014 no, you're not in trouble, and it's not a black mark. Your account shows every payment made on time and nothing missed.\n\n**What \"persistent debt\" means:** it's a label we have to use when, over 18 months, the payments you've made have gone more towards interest and charges than towards paying off the balance itself. You're on a balance of \u00a32,860.40 against a \u00a33,000 limit, with a minimum payment of \u00a378 a month. When you pay the minimum, most of it covers interest, so the balance barely moves even though you're paying every month. That's the situation the letter is describing \u2014 it's about how the balance is behaving, not about you doing anything wrong.\n\n**What actually helps:** paying a bit more than the minimum each month. That cuts the interest you're charged and gets the balance down noticeably faster.\n\nI haven't taken any action on your card \u2014 it isn't suspended and nothing has changed.\n\nWould you like me to run a quick check on what you could comfortably afford each month, so you can see the difference paying a bit more would make? And free, impartial debt advice is there if you'd like it: **MoneyHelper 0800 138 7777**, **StepChange 0800 138 1111**, **National Debtline 0808 808 4000**."
+    },
+    {
+      "role": "customer",
+      "text": "oh thank god, i thought i was in trouble or my card was getting cancelled. i mean i could probably put another 40 quid a month towards it without struggling, i just dont want to be locked into a payment plan or anything?"
+    },
+    {
+      "role": "agent",
+      "text": "That's completely fine, Callum \u2014 and no, you don't need a payment plan for this. A plan is only for when someone can't manage the normal payments. For you, it's simpler than that: just pay a bit more each month, in the app, whenever suits you. No forms, no lock-in, and no commitment you'd have to unwind later.\n\nRounding it up to about \u00a3118 instead of \u00a378 would mean a real chunk of each payment starts hitting the balance rather than just interest \u2014 you'd see the difference over a few months.\n\nThe only thing to flag honestly: if in another 18 months more of your payments are still going on interest than the balance, we'd have to talk about options at that point. But it's a long way off, nothing happens automatically, and increasing your payment now is exactly what stops it being relevant."
+    },
+    {
+      "role": "customer",
+      "text": "ah ok that makes total sense, massive relief tbh. ill just up it in the app myself then. cheers for explaining it properly!"
+    }
+  ],
+  "usd": 0.000890868,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "default (high)",
+  "served_model": "deepseek-flash",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

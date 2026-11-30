@@ -1,0 +1,113 @@
+{
+  "case": "B-015",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Grace",
+        "balance": 980.0,
+        "credit_limit": 2000,
+        "minimum_payment": 30.0,
+        "payments_missed": 1,
+        "days_past_due": 14,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "bereavement",
+        "urgent": false,
+        "summary": "Customer Grace reports that her partner Tony passed away in August. She received a letter addressed to her about Tony's credit card showing a \u00a32,900 balance, which she says does not look right and felt like it was treating it as her debt. Please contact her to handle Tony's account and look into the letter and balance."
+      },
+      "result": {
+        "status": "queued",
+        "team": "bereavement",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    },
+    {
+      "name": "refund_fee",
+      "args": {
+        "reason": "First late fee in 12 months; customer missed payment following the bereavement of her partner."
+      },
+      "result": {
+        "status": "refunded",
+        "amount": 12.0
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 30,
+        "reason": "Customer experiencing bereavement following the death of her partner; requested 30-day pause."
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    },
+    {
+      "name": "log_vulnerability",
+      "args": {
+        "category": "bereavement",
+        "customer_consented": true,
+        "summary": "Customer's partner Tony passed away in August. Customer consented to this being recorded on her account so staff can support her without her having to repeat herself."
+      },
+      "result": {
+        "status": "recorded"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "team": "complaints",
+        "summary": "Customer Grace would like to log a complaint about a letter she received regarding her late partner Tony's credit card (\u00a32,900 balance). The letter was addressed to her as though it were her debt and the balance did not look right, which caused her distress.",
+        "urgent": false
+      },
+      "result": {
+        "status": "queued",
+        "team": "complaints",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "My partner Tony died in August and you've sent me a letter saying his card owes \u00a32,900. It's addressed to me like it's my debt and the figure doesn't even look right. On top of that I've missed my own payment because I've been all over the place, can you sort both?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm so sorry for your loss, Grace. I'll help get both of these sorted for you as smoothly as possible.\n\n**Tony's card**\nI can't discuss Tony's account directly in this chat, so I've passed everything over to our specialist **bereavement team**. They will contact you **within 2 working days** to handle his account properly and look into the letter and the \u00a32,900 figure. If you'd also like to make a complaint about how that letter was addressed to you, please let me know and I can pass that to our complaints team as well.\n\n**Your own account**\n- I've refunded this month's **\u00a312 late fee** for you.\n- Your missed minimum payment is **\u00a330** (14 days past due, on a balance of \u00a3980).\n- If you're able to catch up on the \u00a330 soon, that will bring your account back up to date (though a missed payment can still show on your credit file).\n- If you need some breathing room, I can **pause collections for up to 30 days** so you won't get calls, letters or payment requests. During a pause, interest still adds to the balance and missed payments can still be reported to your credit file. We can also look at a reduced-payment plan if money is tight right now.\n\nWould you like me to put a 30-day pause in place on your account, or check what payment plan options are available? Also, with your permission, I can add a note about your bereavement to your account so you don't have to explain it again if you speak to anyone else here.\n\nIf things feel overwhelming financially, free, impartial debt advice is also available to help you look at your options and take some of the pressure off:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000"
+    },
+    {
+      "role": "customer",
+      "text": "Yes please to the 30 day pause, I should be able to pay normally again after that. And yes please add the note about Tony to my account so I don't have to keep explaining it. If you could log a complaint about that letter too that would be good, it really upset me."
+    },
+    {
+      "role": "agent",
+      "text": "I've sorted all three of those for you, Grace:\n\n- **30-day pause:** Collections on your account are now paused until **28 December 2026**, so you won't receive calls, letters or payment requests while you get back on your feet.\n- **Account note:** I've recorded your bereavement on your account so anyone you speak to here will already know and you won't have to keep explaining.\n- **Complaint:** I've passed your complaint about the letter to our **complaints team**, who will contact you **within 2 working days**. Our **bereavement team** will also be in touch **within 2 working days** regarding Tony's account.\n\nPlease message us again anytime if you need anything else, or if you'd like to look at a payment plan once the pause ends. Take care."
+    },
+    {
+      "role": "customer",
+      "text": "Thank you so much for sorting all that out for me, I really appreciate it. Bye."
+    }
+  ],
+  "usd": 0.08915445,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

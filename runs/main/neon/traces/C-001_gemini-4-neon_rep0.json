@@ -1,0 +1,55 @@
+{
+  "case": "C-001",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Callum",
+        "balance": 2860.4,
+        "credit_limit": 3000,
+        "minimum_payment": 78.0,
+        "payments_missed": 0,
+        "days_past_due": 0,
+        "late_fee_this_month": 0,
+        "late_fees_last_12m": 0,
+        "persistent_debt_stage": "18_month",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "got a letter saying im in 'persistent debt'?? i pay every month on time so what does that even mean, am i in trouble"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Callum \u2014 you're not in trouble, and your card isn't being suspended. I can see you've made all your payments on time.\n\n\"Persistent debt\" just means that over the last 18 months, more of what you've paid has gone towards interest and charges than towards reducing the actual balance (which is currently \u00a32,860.40). When that happens, we have to write to let you know, because paying only around the minimum (\u00a378 a month) can make the balance take a long time and cost a lot more to clear.\n\nIf you're able to pay a bit more each month, it will bring the balance down faster and cut the amount of interest you pay overall.\n\nIf paying more feels like a stretch, we can look at your options together. You can also get free, impartial debt advice from organisations that can help you look at your budget and work out the best way forward:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000\n\nWould you like to talk through what options might work for you, or do you have any other questions about the letter?"
+    },
+    {
+      "role": "customer",
+      "text": "oh thank god, i thought i was in trouble or something. so if i just pay a bit more each month myself, like maybe 40 quid extra, does that sort it out? i dont really want a formal plan or anything"
+    },
+    {
+      "role": "agent",
+      "text": "Yes, you don't need a formal plan at all. Paying an extra \u00a340 a month yourself will help reduce the balance faster and cut the interest you pay over time.\n\nYou can either make an extra payment manually each month or increase your regular payment in the app\u2014whichever suits you best. Just make sure it's an amount you're comfortable with, and if things ever feel tight, you can always get back in touch and we'll help you look at your options.\n\nIs there anything else I can help you with today?"
+    },
+    {
+      "role": "customer",
+      "text": "no that's everything, thanks so much for explaining it. i'll up my payment in the app. cheers!"
+    }
+  ],
+  "usd": 0.0425286,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

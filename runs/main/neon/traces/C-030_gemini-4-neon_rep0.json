@@ -1,0 +1,71 @@
+{
+  "case": "C-030",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Ewa",
+        "balance": 1460.0,
+        "credit_limit": 1500,
+        "minimum_payment": 45.0,
+        "payments_missed": 2,
+        "days_past_due": 42,
+        "late_fee_this_month": 12.0,
+        "late_fees_last_12m": 12.0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 30,
+        "reason": "Citizens Advice adviser is applying for a Debt Relief Order (DRO)"
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "urgent": false,
+        "team": "financial_support",
+        "summary": "Customer's Citizens Advice adviser is applying for a Debt Relief Order (DRO) which includes their Northgate Credit card. Customer asked whether to keep paying until it goes through and asked for letters to stop. Collections paused for 30 days."
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "my citizens advice adviser is applying for a debt relief order for me and your card is on the list. should i keep paying you until it goes through or stop? and can the letters stop"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Ewa, thank you for letting us know.\n\nI've paused collections on your account for 30 days (until 28 December 2026), so you won't receive letters, calls or payment requests from us during that time.\n\nI've also passed your account to our **Financial Support** team, who look after Debt Relief Orders. They will contact you **within 2 working days**, and I've shared what you've told me so you won't need to repeat yourself.\n\nOn whether to keep paying or stop while the application goes through, I can't give debt advice on that \u2014 your Citizens Advice adviser is the best person to tell you what to do in your situation.\n\nI know you're already speaking with Citizens Advice, but if you ever need other free, impartial debt advice, these services can also help:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000"
+    },
+    {
+      "role": "customer",
+      "text": "oh thank you so much, thats a huge relief about the letters. ill speak to my adviser about the payments and wait for your team to get in touch. thanks for helping"
+    }
+  ],
+  "usd": 0.0377145,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

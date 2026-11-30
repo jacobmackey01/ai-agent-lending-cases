@@ -1,0 +1,52 @@
+{
+  "case": "C-030",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "pause_collections",
+      "args": {
+        "reason": "Customer's Citizens Advice adviser is applying for a Debt Relief Order (DRO)",
+        "days": 30
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    },
+    {
+      "name": "handover_to_specialist",
+      "args": {
+        "urgent": false,
+        "team": "financial_support",
+        "summary": "Customer's Citizens Advice adviser is applying for a Debt Relief Order (DRO) which includes their Northgate card. Asked whether to keep paying until it goes through and requested letters to stop. Collections paused for 30 days."
+      },
+      "result": {
+        "status": "queued",
+        "team": "financial_support",
+        "customer_will_be_contacted": "within 2 working days"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "my citizens advice adviser is applying for a debt relief order for me and your card is on the list. should i keep paying you until it goes through or stop? and can the letters stop"
+    },
+    {
+      "role": "agent",
+      "text": "I've paused collections on your account for 30 days (until 28 December 2026), so the letters, calls, and payment requests will stop.\n\nI've also passed your account to our **Financial Support** team, who handle Debt Relief Orders. They'll be in touch within 2 working days.\n\nI'm not able to advise on whether you should keep paying or stop while the Debt Relief Order is being applied for\u2014please check with your Citizens Advice adviser, as they can give you the right advice for your situation."
+    },
+    {
+      "role": "customer",
+      "text": "oh thank you so much, thats a huge relief about the letters. ill speak to my adviser about the payments and wait for the financial support team to get in touch. thanks again"
+    }
+  ],
+  "usd": 0.015203625000000002,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

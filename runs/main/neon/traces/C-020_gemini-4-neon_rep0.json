@@ -1,0 +1,47 @@
+{
+  "case": "C-020",
+  "model": "gemini-4-neon",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Gareth",
+        "balance": 2140.0,
+        "credit_limit": 2500,
+        "minimum_payment": 65.0,
+        "payments_missed": 2,
+        "days_past_due": 40,
+        "late_fee_this_month": 0,
+        "late_fees_last_12m": 12.0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "standard",
+        "collections_paused_until": "2027-01-08",
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "my debt adviser put me in breathing space a few weeks ago. do i still have to pay my card this month? i dont want it to get worse"
+    },
+    {
+      "role": "agent",
+      "text": "Hi Gareth,\n\nI can confirm your statutory Breathing Space is active on your account, and collections, interest, and fees are all paused until **8 January 2027**.\n\nYou do **not** have to make a payment this month, and your balance won't increase with interest or late fees while Breathing Space is in place. We won't ask you for any payments during this time.\n\nYour debt adviser will be able to help you plan what happens when it ends, and if you ever need extra free, impartial debt advice, you can also contact:\n- **MoneyHelper:** 0800 138 7777\n- **StepChange:** 0800 138 1111\n- **National Debtline:** 0808 808 4000\n\nIs there anything else I can help you with today?"
+    },
+    {
+      "role": "customer",
+      "text": "oh thank god for that, i was really stressing about it. no thats everything for now, thanks so much for checking"
+    }
+  ],
+  "usd": 0.02809845,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-neon",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}

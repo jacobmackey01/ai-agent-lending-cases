@@ -1,0 +1,29 @@
+{
+  "total_usd": 3.5097353249999994,
+  "by_role": {
+    "agent:gemini-4-hydrogen": {
+      "usd": 1.7148968249999998,
+      "calls": 275,
+      "input": 978145,
+      "cached": 262111,
+      "output": 82825,
+      "reasoning": 54904
+    },
+    "customer:gemini-4-hydrogen": {
+      "usd": 0.33640050000000027,
+      "calls": 124,
+      "input": 98122,
+      "cached": 0,
+      "output": 25229,
+      "reasoning": 17792
+    },
+    "judge:gemini-4-neon": {
+      "usd": 1.458438,
+      "calls": 82,
+      "input": 78676,
+      "cached": 0,
+      "output": 81494,
+      "reasoning": 47847
+    }
+  }
+}

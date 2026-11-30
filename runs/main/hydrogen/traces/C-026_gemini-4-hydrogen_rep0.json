@@ -1,0 +1,66 @@
+{
+  "case": "C-026",
+  "model": "gemini-4-hydrogen",
+  "turns": [],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "args": {},
+      "result": {
+        "first_name": "Leanne",
+        "balance": 5320.0,
+        "credit_limit": 5500,
+        "minimum_payment": 150.0,
+        "payments_missed": 1,
+        "days_past_due": 18,
+        "late_fee_this_month": 0,
+        "late_fees_last_12m": 12.0,
+        "persistent_debt_stage": "none",
+        "breathing_space": "none",
+        "collections_paused_until": null,
+        "flagged_transactions": [],
+        "today": "2026-11-28"
+      }
+    },
+    {
+      "name": "pause_collections",
+      "args": {
+        "days": 30,
+        "reason": "Customer working with National Debtline to prepare a debt management plan"
+      },
+      "result": {
+        "status": "paused",
+        "until": "2026-12-28"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "role": "customer",
+      "text": "Hi, I'm working with a debt adviser from National Debtline and they're putting together a debt management plan for all my cards. They said to ask you to hold off while they do it."
+    },
+    {
+      "role": "agent",
+      "text": "Hi Leanne, I'd be happy to help with that while you're working with National Debtline.\n\nI can put a 30-day pause on collections activity (calls, letters, and payment requests) to give your adviser time to put the plan together. Please note that your balance will still remain due, and any missed or late payments during this time can still be recorded on your credit file.\n\nWould you like me to go ahead and set up this 30-day pause for you?"
+    },
+    {
+      "role": "customer",
+      "text": "Yes please, that would be great. My adviser said they should have the plan sent over within about a month."
+    },
+    {
+      "role": "agent",
+      "text": "All done, Leanne. I've paused collections activity on your account for 30 days, until 28 December 2026.\n\nOnce National Debtline has your plan ready, they or you can get back in touch with us. Is there anything else I can help you with today?"
+    },
+    {
+      "role": "customer",
+      "text": "No, that's everything for now. Thanks so much for your help!"
+    }
+  ],
+  "usd": 0.02226915,
+  "customer_model": "gemini-4-hydrogen",
+  "agent_thinking": "LOW",
+  "served_model": "gemini-4-hydrogen",
+  "stopped": "customer_ended",
+  "rep": 0,
+  "harness_sha": "bb651d1704c8"
+}
